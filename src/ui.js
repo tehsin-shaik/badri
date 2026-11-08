@@ -6,7 +6,7 @@ let pendingShot = null, pendingAt = 0;
 
 // simulated minutes per real second, per stage (quiet waiting runs faster)
 const PACE = { arrive: 1.0, triage: 0.9, patch: 0.9, watch: 4.2, alert: 0.9, escalate: 0.9, bundle: 1.2, treated: 4.0, confirmed: 1.0, routine: 1.2, try: 1.5 };
-const TAB = { er: 'ER walk-in', checkup: 'Sore throat', healthy: 'Healthy check-up', try: 'Try it' };
+const TAB = { er: 'ER walk-in', checkup: 'After childbirth', healthy: 'Healthy check-up', try: 'Try it' };
 const LOC = { entrance: 'Arriving', triage: 'Triage', clinic: 'Clinic', ward: 'Ward · bed 2' };
 
 function stageOf(s) {
@@ -384,14 +384,14 @@ function frame(now) {
     sim.step(dt * pace * userSpeed);
     consume();
   }
-  updateWorld(now, playing ? dt : 0, sim, (sim.alert ? 2.6 : 1.9) * userSpeed);
+  updateWorld(now, playing ? dt : 0, sim, (sim.alert ? 3.4 : 2.5) * userSpeed);
   autoCamera(now);
   render();
   updateUI(false);
   requestAnimationFrame(frame);
 }
 const startId = (location.hash || '').replace('#', '');
-loadCase(E.CASES.some(c => c.id === startId) ? startId : 'er');
+loadCase(E.CASES.some(c => c.id === startId) ? startId : 'checkup');
 window.addEventListener('hashchange', () => { const id = location.hash.replace('#', ''); if (id && id !== caseDef.id && E.CASES.some(c => c.id === id)) loadCase(id); });
 requestAnimationFrame(frame);
 window.__badri = { consumeOnly() { consume(); }, consumeAll() { consume(); finishAllWalks(); }, snap() { stage = stageOf(sim); flyTo(desiredShot(), true); }, get sim() { return sim; }, nextStep, loadCase, flyTo, people, THREE, camera, controls, get stage() { return stage; } };
