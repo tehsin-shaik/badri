@@ -135,6 +135,32 @@ html.touring #dCtl { display: none; }
 #hotspots { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .spot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--red); background: var(--paper); color: var(--red); font: 600 13px var(--sans); cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), 0 6px 18px rgba(80, 30, 30, 0.12); will-change: transform; transition: background .2s, color .2s; }
 .spot.on, .spot:hover { background: var(--red); color: #fff; }
+.tag { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 500 14px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; will-change: transform; }
+.tag.tip { color: var(--red-d); border-color: var(--red); }
+.cyc { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #FFF6F5; border: 1px solid rgba(184, 23, 42, 0.14); }
+.cyc .ch { grid-row: span 2; font: 600 38px/1 var(--serif); letter-spacing: -0.03em; color: var(--red-d); }
+.cyc .nm { font-size: 15px; font-weight: 600; color: var(--ink); }
+.cyc .bits { display: flex; gap: 6px; }
+.cyc .bit { display: flex; flex-direction: column; align-items: center; min-width: 36px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; font: 600 15px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--paper); }
+.cyc .bit small { font: 10px/1.4 var(--sans); letter-spacing: .08em; color: var(--muted); }
+.cyc .bit[data-on="1"] { background: var(--red); border-color: var(--red); color: #fff; } .cyc .bit[data-on="1"] small { color: rgba(255, 255, 255, 0.8); }
+.cyc .cysig { grid-column: 1 / -1; width: 100%; height: 44px; margin-top: 4px; }
+.cyc .cysig path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: cysig .8s ease-out forwards; }
+@keyframes cysig { to { stroke-dashoffset: 0; } }
+.lacsvg { width: 100%; height: auto; margin-top: 8px; }
+#dPanel .alertline { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+#dPanel .cyc + h4 { margin-top: 14px; }
+#dPanel .alertline.on { color: var(--red-d); font-weight: 600; }
+#dPanel .rc + .rc { margin-top: 10px; }
+#dPanel .rules { margin: 6px 0 0; padding-left: 18px; font-size: 14px; } #dPanel .rules li { margin: 2px 0; }
+.ladder { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; font-size: 13.5px; }
+.ladder li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--text); opacity: .5; animation: ladder .5s ease-out forwards; }
+.ladder li:nth-child(2) { animation-delay: 1.6s; } .ladder li:nth-child(3) { animation-delay: 3.2s; } .ladder li:nth-child(4) { animation-delay: 4.8s; }
+@keyframes ladder { to { opacity: 1; background: var(--red); color: #fff; border-color: var(--red); } }
+@media (prefers-reduced-motion: reduce) { .ladder li { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cyc .cysig path { animation: none; stroke-dashoffset: 0; } }
+#tagLines { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+#tagLines path { fill: none; stroke: #4a4242; stroke-width: 1; }
 
 /* sections */
 section.band { padding: clamp(80px, 10vw, 140px) var(--pad); position: relative; z-index: 2; }
@@ -190,6 +216,8 @@ html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); w
   #dPanel { padding: 14px 18px 18px; } #dCtl { padding: 14px 18px 10px; gap: 6px; }
   #dPanel h3 { font-size: 30px; } #dPanel h4 { font-size: 18px; margin: 12px 0 2px; } #dPanel p { font-size: 14px; } #dPanel .lede { font-size: 15px; }
   .needle-svg { max-height: 110px; }
+  .tag { font-size: 12.5px; padding: 4px 10px; }
+  .cyc { padding: 10px 12px; margin-top: 10px; } .cyc .ch { font-size: 30px; } .cyc .cysig { height: 34px; }
   .tour { padding: 8px 14px 10px; gap: 6px; } .tour .tcap b { font-size: 16px; } .tour .tcap span { font-size: 13px; }
 }
 
@@ -250,6 +278,7 @@ html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); w
       <svg id="leader" aria-hidden="true"><path d=""/></svg>
       <div id="labels"></div>
       <div id="hotspots"></div>
+      <svg id="tagLines" aria-hidden="true"><path d=""/></svg>
 
       <div class="copy hero" id="heroCopy">
         <p class="kick">For emergency department clinicians</p>
@@ -281,7 +310,7 @@ html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); w
         <div class="tbody"><div class="tcap"><b id="tourT"></b><span id="tourC"></span></div>
           <div class="tbtns"><button type="button" id="tourPrev" aria-label="Previous step">‹</button><button type="button" id="tourPlay" class="pp">Pause</button><button type="button" id="tourNext" aria-label="Next step">›</button><button type="button" id="tourExit" class="x" aria-label="Exit tour">✕</button></div>
         </div>
-        <a class="btn red sm" id="tourEnd" href="simulation.html" hidden>Try the simulation ↗</a>
+        <a class="btn red sm" id="tourEnd" href="simulation.html#checkup" hidden>See Badri catch it in time for Fatima ↗</a>
       </div>
 
       <div class="detail" id="detail" hidden>

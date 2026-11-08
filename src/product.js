@@ -419,6 +419,62 @@ const adhesiveMat = (() => {
   parts.adhesive.outline = outline(s.getPoints().map((q) => q.clone().multiplyScalar(1 + 0.13 / A)), 0.16, adhesive);
 }
 
+/* skin cut-away: only shown in the 'into the skin' tour step */
+const SKIN = { W: 12.4, back: -4.6, cut: 1.65, slab: 2.6, epi: -0.1, derm: -1.9, bottom: -3.0, tip: 0.36 - ARR.T / 2 - 0.03 - NH };
+const skinG = new THREE.Group(); skinG.visible = false; model.add(skinG);
+const skinMats = [];
+let isfPts = null;
+{
+  const { W, back, cut, slab: SL, epi, derm, bottom, tip } = SKIN;
+  const wall = cut - SL;
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const skinMat = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.85, transparent: true, ...o }); m.userData.base = m.opacity; m.userData.baseTransparent = true; skinMats.push(m); return m; };
+  const box = (y0, y1, z0, z1, m, ro = 0) => { const o = mesh(new THREE.BoxGeometry(W, y0 - y1, z1 - z0), m, skinG, 0, (y0 + y1) / 2, (z0 + z1) / 2, false); o.renderOrder = ro; return o; };
+  const epiTex = canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#E9B9A3'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${170 + rnd() * 60},${100 + rnd() * 40},${80 + rnd() * 30},${0.05 + rnd() * 0.06})`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 2 + rnd() * 9, 0, 7); g.fill(); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(120,70,60,0.12)'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 0.8 + rnd() * 1.2, 0, 7); g.fill(); }
+  });
+  epiTex.wrapS = epiTex.wrapT = THREE.RepeatWrapping; epiTex.repeat.set(3, 2);
+  const fatTex = canvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#EACB86'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const r = 12 + rnd() * 22, x = rnd() * w, y = rnd() * h; const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); gr.addColorStop(0, '#FBE7AE'); gr.addColorStop(1, '#DFB66C'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  });
+  fatTex.wrapS = fatTex.wrapT = THREE.RepeatWrapping; fatTex.repeat.set(2, 1);
+  box(0, epi, back, cut, skinMat({ color: 0xF1C7B2, map: epiTex, roughness: 0.7, opacity: 1 }), 1);
+  box(epi, derm, back, wall, skinMat({ color: 0xE89E92, opacity: 1 }));
+  box(epi, derm, wall, cut, skinMat({ color: 0xF2A397, opacity: 0.6, depthWrite: false }), 3);
+  box(derm, bottom, back, cut, skinMat({ color: 0xF0D394, map: fatTex, roughness: 0.75, opacity: 1 }));
+  // larger blood vessels, deeper than the needle tips
+  const vm = skinMat({ color: 0xB8383C, roughness: 0.45, opacity: 1 });
+  for (const [z, y, r, ph] of [[cut - 0.5, -1.4, 0.1, 0], [cut - 1.3, -1.6, 0.085, 2], [cut - 2.1, -1.35, 0.1, 4]]) {
+    const pts = []; for (let x = -W / 2 + 0.3; x <= W / 2 - 0.3; x += 0.7) pts.push(V(x, y + 0.08 * Math.sin(x * 0.9 + ph), z + 0.22 * Math.sin(x * 0.35 + ph)));
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, r, 10), vm, skinG, 0, 0, 0, false);
+    for (let i = 0; i < 4; i++) { const x0 = -5.2 + i * 3.1 + ph * 0.15, dir = i % 2 ? -1 : 1; const b = [V(x0, y, z), V(x0 + 0.6 * dir, y + 0.16, z + 0.12), V(x0 + 1.5 * dir, y + 0.3, z + 0.08)]; mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(b), 16, r * 0.45, 8), vm, skinG, 0, 0, 0, false); }
+  }
+  // interstitial fluid: drifting specks in the dermis
+  const N = 700, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * (W - 0.6); pos[i * 3 + 1] = epi - 0.08 - rnd() * (epi - derm - 0.2); pos[i * 3 + 2] = wall + 0.1 + rnd() * (SL - 0.2); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dot = canvasTex(32, 32, (c) => { const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 32, 32); });
+  const pm = new THREE.PointsMaterial({ color: 0x5FB8DA, size: 0.14, map: dot, transparent: true, depthWrite: false, opacity: 0.9 }); pm.userData.base = 0.9; skinMats.push(pm);
+  isfPts = new THREE.Points(geo, pm); isfPts.renderOrder = 4; skinG.add(isfPts);
+  // dashed line at the needle tips
+  const lg = new THREE.BufferGeometry().setFromPoints([V(-W / 2, tip, cut + 0.01), V(W / 2, tip, cut + 0.01)]);
+  const lm = new THREE.LineDashedMaterial({ color: 0x8E1B2A, dashSize: 0.22, gapSize: 0.14, transparent: true, opacity: 0.9, depthTest: false }); lm.userData.base = 0.9; skinMats.push(lm);
+  const tipLine = new THREE.Line(lg, lm); tipLine.computeLineDistances(); tipLine.renderOrder = 10; skinG.add(tipLine);
+}
+// read-cycle beacon: marks the needle the selector is reading
+const beaconMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, depthWrite: false });
+const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), beaconMat); beacon.renderOrder = 12; scene.add(beacon);
+const haloMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+const haloGeo = new THREE.RingGeometry(0.3, 0.42, 48); haloGeo.rotateX(-Math.PI / 2);
+const halo2 = new THREE.Mesh(haloGeo, haloMat); halo2.renderOrder = 12; scene.add(halo2);
+// the patch is sliced on the same plane as the skin block
+renderer.localClippingEnabled = true;
+const skinClip = new THREE.Plane(V(0, 0, -1), 1e3), skinClipLocal = new THREE.Plane(V(0, 0, -1), 1e3);
+for (const m of [adhesiveMat, subMat, ...traceMats]) m.clippingPlanes = [skinClip];
+
 /* ground shadow */
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.07, color: 0x5a2a20 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -491,7 +547,7 @@ const S = {
   yaw: -0.62, pitch: 0, dragYaw: 0, dragPitch: 0, auto: 0,
   cam: V(0, 9, 22), tgt: V(0, 0.6, 0), shift: 0.18, vshift: 0, zoom: 1,
   flip: 0, arrScale: 1, modScale: 1, coverLift: 0, place: 0,
-  signal: -1, rings: -1,
+  signal: -1, rings: -1, skinF: 0, clipZ: 12, cycle: -1, cycleT: 0, cycleN: 0, dash: false,
 };
 const T = { cam: V(), tgt: V(), shift: 0, vshift: 0, flip: 0, arrScale: 1, modScale: 1, yaw: 0, place: 0 };
 let lastInteract = 0;
@@ -502,6 +558,7 @@ const detail = $('detail');
 const labelsEl = $('labels');
 const leader = $('leader');
 const hotspots = $('hotspots');
+const tagLines = $('tagLines').querySelector('path');
 const heroCopy = $('heroCopy'), layersCopy = $('layersCopy');
 const labelEls = {};
 for (const id of Object.keys(PART_INFO)) {
@@ -526,6 +583,11 @@ function addSpot(n, getPos, onClick, cls = '') {
   hotspots.appendChild(b);
   const s = { el: b, getPos }; spots.push(s); return s;
 }
+function addTag(text, getPos, cls = '') {
+  const el = document.createElement('span'); el.className = 'tag ' + cls; el.textContent = text;
+  hotspots.appendChild(el);
+  const s = { el, getPos, tag: true }; spots.push(s); return s;
+}
 const worldOf = (obj, local) => obj.localToWorld(local.clone());
 
 function chipBtns(list, current, onPick, cls = 'chips') {
@@ -533,7 +595,7 @@ function chipBtns(list, current, onPick, cls = 'chips') {
 }
 function wire(root, sel, fn) { root.querySelectorAll(sel + ' button[data-id]').forEach((b) => b.addEventListener('click', () => fn(b.dataset.id))); }
 function needleSvg(color) {
-  return `<svg viewBox="0 0 320 170" class="needle-svg" aria-hidden="true">
+  return `<svg viewBox="0 0 370 170" class="needle-svg" aria-hidden="true">
     <defs><linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#9c7130"/><stop offset=".45" stop-color="#f2d38e"/><stop offset="1" stop-color="#a77a35"/></linearGradient>
     <linearGradient id="gCoat" x1="0" x2="1"><stop offset="0" stop-color="${color}" stop-opacity=".75"/><stop offset=".5" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".8"/></linearGradient></defs>
     <ellipse cx="110" cy="150" rx="70" ry="10" fill="url(#gGold)" opacity=".55"/>
@@ -546,6 +608,39 @@ function needleSvg(color) {
     <text x="220" y="108" font-size="14" fill="#2b2525">Electrode</text>
   </svg>`;
 }
+
+/* read cycle: the selector steps through the eight sensor needles */
+const CYC_ORDER = ['lac', 'pct', 'il6', 'pre'];
+const cycleNeedles = () => needles.filter((nd) => BIO[nd.role]).sort((a, b) => CYC_ORDER.indexOf(a.role) - CYC_ORDER.indexOf(b.role) || a.x - b.x);
+const SIG = {
+  lac: 'M2 30 C 18 30, 26 9, 56 8 S 104 11, 118 10',
+  pct: 'M2 30 L 30 30 C 40 30, 44 5, 54 5 C 64 5, 68 30, 80 30 L 118 30',
+  il6: 'M2 30 L 36 30 C 46 30, 50 6, 60 6 C 70 6, 74 30, 86 30 L 118 30',
+  pre: 'M2 28 L 46 28 C 56 28, 54 9, 66 9 L 118 9',
+};
+function cycleCard() {
+  const list = cycleNeedles(), i = clamp(S.cycle, 0, list.length - 1), nd = list[i];
+  if (!nd) return '';
+  const bits = [4, 2, 1].map((b) => (i & b ? 1 : 0)), nth = list.filter((x) => x.role === nd.role).indexOf(nd) + 1;
+  return `<div class="cyc" aria-live="polite"><span class="ch">S${i + 1}</span><span class="nm">${ROLE[nd.role].name} · needle ${nth}</span>
+    <span class="bits">${['A2', 'A1', 'A0'].map((n, k) => `<span class="bit" data-on="${bits[k]}"><small>${n}</small>${bits[k]}</span>`).join('')}</span>
+    <svg class="cysig" viewBox="0 0 120 36" aria-hidden="true"><path d="${SIG[nd.role]}" fill="none" stroke="${ROLE[nd.role].css}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+}
+const LAC_LINE = [1.6, 1.7, 1.75, 1.85, 2.1, 2.3];
+function lacLine() {
+  const n = clamp(S.cycleN + 1, 1, LAC_LINE.length), shown = LAC_LINE.slice(0, n);
+  const X = (i) => 28 + i * 50, Y = (v) => 80 - (v - 1.4) / 1.1 * 66;
+  const over = shown[shown.length - 1] >= 2;
+  return `<svg viewBox="0 0 300 96" class="lacsvg" aria-hidden="true">
+    <line x1="16" x2="290" y1="${Y(2)}" y2="${Y(2)}" stroke="#C0182B" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="290" y="${Y(2) - 6}" font-size="10.5" fill="#8E1B2A" text-anchor="end">the line · lactate 2.0</text>
+    <polyline points="${shown.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="#4a4242" stroke-width="1.4"/>
+    ${shown.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${v >= 2 ? 5.5 : 4.5}" fill="${v >= 2 ? '#C0182B' : '#2b2525'}"/>`).join('')}
+    ${LAC_LINE.map((v, i) => `<text x="${X(i)}" y="94" font-size="9.5" fill="#6f6363" text-anchor="middle">${i * 5} min</text>`).join('')}
+  </svg><p class="alertline ${over ? 'on' : ''}">${over ? 'Over the line: the next re-score raises a sepsis alert.' : 'Below the line: keep watching.'}</p>`;
+}
+function startCycle() { S.cycle = 0; S.cycleT = 0; S.cycleN = 0; renderDetail(); }
+function stopCycle() { if (S.cycle < 0) return; S.cycle = -1; if (VIEWS[S.mode]) renderDetail(); }
 
 const VIEWS = {
   array: {
@@ -637,6 +732,36 @@ const VIEWS = {
       addSpot('03', () => worldOf(parts.array.root, V(1.6, 0.3, PAD_Z)), () => select('connection'));
     },
   },
+  skin: {
+    title: 'Into <br>the skin.', sub: 'Where the needle tips stop.',
+    init() { S.sub = null; },
+    controls() { return '<p class="fine">Cut-away through the front row of needles · drawn far larger than real</p>'; },
+    bind() {},
+    panel() {
+      if (S.cycle >= 0) return `<p class="kick">One reading</p><h3>One needle at a time.</h3>
+        <p class="lede">The selector connects each sensor needle in turn to the measurement circuit: a short settling pause, then a reading.</p>
+        <div id="cycCard">${cycleCard()}</div>
+        <h4>Adding up</h4><p>One dot per lactate reading, five minutes apart. With one quick-score point already (fast breathing), lactate 2 crosses the line.</p>
+        <div id="lacLine">${lacLine()}</div>
+        <p class="fine">Illustrative sequence · eight sensor needles on one 8-channel selector (address bits A2 A1 A0) · demo threshold.</p>`;
+      if (S.dash) return `<p class="kick">To the dashboard</p><h3>When does it flag?</h3>
+        <p class="lede">Readings go to the clinician dashboard over Bluetooth. Every 15 minutes Badri re-scores the patient from the quick score and the lactate.</p>
+        <div class="rc"><p class="kick">Quick score · 0 to 3</p><p>One point each for fast breathing, low blood pressure and new confusion.</p></div>
+        <div class="rc"><p class="kick">Sepsis alert when</p><ul class="rules"><li>the quick score reaches 2, or</li><li>lactate is 2 or more with one quick-score point, or</li><li>lactate is 4 or more on its own.</li></ul></div>
+        <h4>Then the alarm climbs</h4><p>If nobody answers within 5 minutes, Badri pages the next person, while the first-hour clock runs.</p>
+        <ol class="ladder"><li>Ward nurse</li><li>ER doctor</li><li>Responsible physician</li><li>ICU team</li></ol>
+        <p class="fine">Demo thresholds, to be set with clinicians · the quick score is qSOFA (Sepsis-3).</p>`;
+      return `<p class="kick">Into the skin</p><h3>Just beneath the surface.</h3>
+        <p class="lede">Each needle is about 0.7 mm long. It passes through the epidermis and stops in the dermis, in the interstitial fluid that surrounds the cells.</p><hr>
+        <h4>Fluid, not blood</h4><p>The larger blood vessels sit deeper than the tips. Badri reads the markers once they have crossed from the blood into the skin fluid, and the tips stay clear of the vessels.</p>
+        <p class="fine">Illustrative cut-away · depth is a design target; anatomy varies.</p>`;
+    },
+    spots() {
+      const { W, cut, epi, derm, bottom, tip } = SKIN, x = W / 2 + 0.1;
+      const tag = (text, y, cls) => addTag(text, () => worldOf(skinG, V(x, y, cut)), cls);
+      tag('Epidermis', epi / 2); tag('Needle tips · 0.7 mm', tip, 'tip'); tag('Dermis · interstitial fluid', -1.05); tag('Larger blood vessels', -1.5); tag('Fat', (derm + bottom) / 2);
+    },
+  },
 };
 
 const ORDER = ['cover', 'module', 'array', 'adhesive'];
@@ -658,7 +783,7 @@ function openDetail(id) {
     const top = scrolly.offsetTop + scrolly.offsetHeight - innerHeight;
     if (Math.abs(scrollY - top) > 2) scrollTo({ top, behavior: 'instant' });
   }
-  S.mode = id; S.sub = null; S.dragYaw = 0; S.dragPitch = 0; S.signal = -1; S.placeAnim = -1;
+  S.mode = id; S.sub = null; S.dragYaw = 0; S.dragPitch = 0; S.signal = -1; S.placeAnim = -1; S.cycle = -1; S.dash = false;
   VIEWS[id].init();
   document.documentElement.classList.add('in-detail');
   detail.hidden = false;
@@ -666,7 +791,7 @@ function openDetail(id) {
   history.replaceState(null, '', '#' + id);
 }
 function closeDetail() {
-  S.mode = 'scroll'; S.dragYaw = 0; S.dragPitch = 0; S.signal = -1;
+  S.mode = 'scroll'; S.dragYaw = 0; S.dragPitch = 0; S.signal = -1; S.cycle = -1; S.dash = false;
   document.documentElement.classList.remove('in-detail');
   detail.hidden = true; clearSpots();
   history.replaceState(null, '', '#prototype');
@@ -696,7 +821,10 @@ const TOUR = [
   { mode: 'array', sub: 'pre', dur: 3, t: 'Presepsin', c: 'Engineered binders catch it; binding changes the surface charge.' },
   { mode: 'adhesive', sub: 'adhesive', place: true, dur: 3.5, t: 'Where it meets the skin', c: 'The array sits in the adhesive window, needles through to the skin.' },
   { mode: 'adhesive', sub: 'connection', dur: 2.5, t: 'Reader connection', c: 'Gold pads meet spring contacts under the reader when it clicks on.' },
-  { p: 0, dur: 3, t: "That's Badri", c: 'Now see it catch sepsis early in a simulated hospital.', end: true },
+  { mode: 'skin', dur: 5, t: 'Into the skin', c: 'The tips stop in the dermis, in the fluid around the cells, above the larger blood vessels.' },
+  { mode: 'skin', cycle: true, dur: 8.5, t: 'One reading', c: 'The selector connects one needle at a time, settles for a moment, then the reader takes its measurement.' },
+  { mode: 'skin', dash: true, dur: 8, t: 'To the dashboard', c: 'Every 15 minutes the readings go over Bluetooth and Badri re-scores. Over the line, it alerts the nurse, then the ER doctor, then the ICU, until someone acts.' },
+  { p: 0, dur: 4, t: "That's Badri", c: 'Fatima came in two months after giving birth, with chills and fast breathing. This time, Badri is watching.', end: true },
 ];
 const tourEl = $('tour');
 const TR = { on: false, playing: false, i: 0, t: 0, from: 0 };
@@ -706,6 +834,7 @@ function scrollFor(p) { return scrolly.offsetTop + (scrolly.offsetHeight - inner
 function enterStep(i) {
   TR.i = i; TR.t = 0;
   const st = TOUR[i];
+  S.cycle = -1; S.dash = false;
   $('tourT').textContent = st.t; $('tourC').textContent = st.c;
   $('tourEnd').hidden = !st.end;
   [...segs.children].forEach((el, k) => el.classList.toggle('done', k < i));
@@ -715,6 +844,8 @@ function enterStep(i) {
     select(st.sub, true);
     if (st.signal) followSignal();
     if (st.place) S.placeAnim = 0;
+    if (st.cycle) startCycle();
+    if (st.dash) { S.dash = true; renderDetail(); }
   } else {
     if (S.mode !== 'scroll') closeDetail();
     TR.from = scrollY;
@@ -730,6 +861,8 @@ function startTour() {
 function endTour() {
   TR.on = false; TR.playing = false; tourEl.hidden = true;
   document.documentElement.classList.remove('touring');
+  stopCycle(); S.dash = false;
+  if (S.mode === 'skin') openDetail('adhesive');
 }
 function pauseTour() { if (TR.playing) { TR.playing = false; setPlayBtn(); } }
 function setPlayBtn() { const b = $('tourPlay'); b.textContent = TR.playing ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', String(TR.playing)); }
@@ -850,6 +983,10 @@ function targets() {
       parts.array.ty = lerp(1.9, parts.array.yA, pl); yaw = -0.5;
       if (S.sub === 'adhesive') parts.adhesive.tg = 1; else parts.array.tg = 1;
       const d = fit(n ? 40 : 34); T.tgt.set(0, 0.4 + lift, 0); T.cam.set(0, T.tgt.y + d * 0.62, d * 0.78);
+    } else if (S.mode === 'skin') {
+      parts.array.tf = 1; parts.array.ty = parts.array.yA; parts.adhesive.tf = 1; parts.adhesive.ty = parts.adhesive.yA; yaw = -0.42; pitch = 0.03;
+      if (S.cycle >= 0) { const d = fit(n ? 25 : 19); T.tgt.set(0, -0.05 + lift, 0.8); T.cam.set(0, T.tgt.y + d * 0.28, T.tgt.z + d * 0.96); }
+      else { const d = fit(n ? 54 : 44); T.tgt.set(0, -1.1 + lift, -0.3); T.cam.set(0, T.tgt.y + d * 0.25, T.tgt.z + d * 0.97); }
     }
   }
   if (S.mode !== 'scroll' && !n) {
@@ -896,11 +1033,20 @@ function updateOverlays() {
     document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.go === 'exploded') === (S.p > 0.5))));
     $('scrollHint').style.opacity = 1 - smooth(0.02, 0.1, S.p);
   }
+  let tagPath = '', prevTagY = -1e9, tagX = null;
   for (const s of spots) {
     const a = toScreen(s.getPos());
-    s.el.style.transform = `translate(${a.x - 17}px, ${a.y - 17}px)`;
-    s.el.style.display = a.ok ? '' : 'none';
+    if (s.tag) {
+      if (tagX === null) tagX = a.x + 64;
+      const y = Math.max(a.y - 15, prevTagY + 34); prevTagY = y;
+      s.el.style.transform = `translate(${tagX}px, ${y}px)`;
+      tagPath += `M${a.x},${a.y} H${a.x + 18} L${tagX - 8},${y + 15} M${a.x + 3},${a.y} a3,3 0 1,0 -6,0 a3,3 0 1,0 6,0 `;
+    } else {
+      s.el.style.transform = `translate(${a.x - 17}px, ${a.y - 17}px)`;
+    }
+    s.el.style.display = a.ok && !(s.tag && S.cycle >= 0) ? '' : 'none';
   }
+  tagLines.setAttribute('d', S.cycle >= 0 ? '' : tagPath);
 }
 
 /* ---------- frame ---------- */
@@ -949,6 +1095,19 @@ function frame(now) {
     p.root.position.y = p.y; applyFade(p);
   }
   model.rotation.set(S.pitch, S.yaw, 0);
+  S.skinF = lerp(S.skinF, S.mode === 'skin' ? 1 : 0, k); if (S.skinF < 0.01) S.skinF = 0;
+  S.clipZ = lerp(S.clipZ, S.mode === 'skin' ? SKIN.cut : 12, kSlow);
+  model.updateMatrixWorld();
+  skinClipLocal.constant = S.clipZ; skinClip.copy(skinClipLocal).applyMatrix4(model.matrixWorld);
+  skinG.visible = S.skinF > 0;
+  if (skinG.visible) {
+    for (const m of skinMats) m.opacity = m.userData.base * S.skinF;
+    if (!reduceMotion) {
+      const A = isfPts.geometry.attributes.position.array, tt = now * 0.0004;
+      for (let i = 0; i < A.length; i += 3) { A[i] += Math.sin(tt + i) * 0.003; A[i + 1] += Math.cos(tt * 1.3 + i * 0.7) * 0.0012; if (A[i + 1] > SKIN.epi - 0.08) A[i + 1] = SKIN.derm + 0.15; if (A[i + 1] < SKIN.derm + 0.12) A[i + 1] = SKIN.epi - 0.1; }
+      isfPts.geometry.attributes.position.needsUpdate = true;
+    }
+  }
   arrayInner.rotation.x = S.flip * Math.PI;
   parts.array.root.scale.setScalar(S.arrScale);
   parts.module.root.scale.setScalar(S.modScale);
@@ -980,13 +1139,27 @@ function frame(now) {
     if (S.rings > 2.2) { S.rings = -1; bleRings.forEach((r) => (r.material.opacity = 0)); }
   }
 
+  // read cycle: step to the next sensor needle
+  if (S.cycle >= 0) {
+    S.cycleT += dt;
+    if (S.cycleT >= 1.0) { S.cycleT = 0; S.cycle = (S.cycle + 1) % cycleNeedles().length; S.cycleN++; const c = $('cycCard'); if (c) c.innerHTML = cycleCard(); const l = $('lacLine'); if (l) l.innerHTML = lacLine(); }
+  }
+  const cycNd = S.cycle >= 0 ? cycleNeedles()[S.cycle] : null;
+  if (cycNd) {
+    const c = ROLE[cycNd.role].color, ph = clamp(S.cycleT / 0.35, 0, 1);
+    beaconMat.color.setHex(c); haloMat.color.setHex(c);
+    beacon.position.copy(worldOf(cycNd.g, V(0, -NH, 0))); beacon.scale.setScalar(0.7 + ph * 0.5 + pulseOn * 0.15);
+    beaconMat.opacity = 0.55 + pulseOn * 0.35;
+    halo2.position.copy(worldOf(cycNd.g, V(0, -NH, 0))); halo2.position.y = model.position.y + 0.02; halo2.scale.setScalar(0.8 + ph * 0.9); haloMat.opacity = (1 - ph) * 0.9;
+  } else { beaconMat.opacity = 0; haloMat.opacity = 0; }
   // array: needle highlight + molecules
   const inArray = S.mode === 'array';
   for (const nd of needles) {
-    const on = inArray && (nd.role === S.sub || (S.sub === 'reads' && !!BIO[nd.role]));
+    const on = (inArray && (nd.role === S.sub || (S.sub === 'reads' && !!BIO[nd.role]))) || nd === cycNd;
+    const cyc = nd === cycNd;
     nd.glowMat.opacity = on ? 0.55 + pulseOn * 0.4 : 0;
-    nd.coat.emissiveIntensity = on ? 0.35 + pulseOn * 0.4 : 0.02;
-    nd.g.scale.setScalar(lerp(nd.g.scale.x, on ? 1.12 : 1, k));
+    nd.coat.emissiveIntensity = on ? (cyc ? 1.4 : 0.35) + pulseOn * 0.4 : 0.02;
+    nd.g.scale.setScalar(lerp(nd.g.scale.x, on ? (cyc ? 1.3 : 1.12) : 1, k));
   }
   const targetsN = needles.filter((nd) => (nd.role === S.sub || S.sub === 'reads') && BIO[nd.role]);
   molecules.forEach((m, i) => {
@@ -1001,9 +1174,9 @@ function frame(now) {
   });
 
   // ground follows the lowest visible part
-  const low = S.mode === 'scroll' ? parts.adhesive.y : S.mode === 'array' ? -1.9 * S.arrScale * 0.5 - 0.6 : S.mode === 'adhesive' ? 0 : 0;
+  const low = S.mode === 'scroll' ? parts.adhesive.y : S.mode === 'array' ? -1.9 * S.arrScale * 0.5 - 0.6 : S.mode === 'skin' ? SKIN.bottom : 0;
   ground.position.y = low - 0.02; blob.position.y = low - 0.01;
-  blobMat.opacity = S.mode === 'array' ? 0.35 : 1;
+  blobMat.opacity = S.mode === 'array' ? 0.35 : S.mode === 'skin' ? 0 : 1;
 
   camera.position.copy(S.cam); camera.lookAt(S.tgt);
   camera.setViewOffset(W, H, -S.shift * W, -S.vshift * H, W, H);
@@ -1015,4 +1188,4 @@ requestAnimationFrame(frame);
 function openReads() { openDetail('array'); S.group = 'reads'; select('reads'); }
 document.querySelectorAll('a[href="#reads"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openReads(); }));
 if (location.hash === '#reads') setTimeout(openReads, 50);
-else if (location.hash && VIEWS[location.hash.slice(1)]) setTimeout(() => openDetail(location.hash.slice(1)), 50);
+else if (location.hash && location.hash !== '#skin' && VIEWS[location.hash.slice(1)]) setTimeout(() => openDetail(location.hash.slice(1)), 50);
