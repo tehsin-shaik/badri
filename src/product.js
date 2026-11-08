@@ -865,7 +865,7 @@ function updateOverlays() {
     const show = smooth(0.5, 0.64, S.p);
     labelsEl.style.opacity = show; labelsEl.style.pointerEvents = show > 0.5 ? 'auto' : 'none';
     leader.style.opacity = n ? 0 : show;
-    const colX = W - Math.min(380, W * 0.25);
+    const colX = W - Math.min(430, W * 0.28);
     let path = '', prevY = -1e9;
     const order = ['cover', 'module', 'array', 'adhesive'];
     order.forEach((id) => {
