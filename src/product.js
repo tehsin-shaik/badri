@@ -534,6 +534,23 @@ const COMP = {
   controller: { n: '04', name: 'Controller + Bluetooth', line: 'Reads the signal, applies calibration and sends results to the clinician dashboard.', part: 'Seeed Studio XIAO nRF52840', tech: 'Ultra-low-power MCU handling local ADC conversion, calibration factor matching and Bluetooth Low Energy streaming.' },
   power: { n: '05', name: 'Power', line: 'A small cell keeps the reusable reader running between patches.', part: 'Coin cell or rechargeable battery (to be chosen)', tech: 'Sealed with the electronics inside a splash-proof, low-profile housing.' },
 };
+function mockCard() {
+  const X = (i) => 14 + i * 42, Y = (v) => 40 - (v - 1.4) / 1.1 * 30;
+  return `<div class="mock" role="img" aria-label="Mock clinician dashboard card for Fatima: quick score 1 of 3, lactate 2.3, sepsis alert">
+    <div class="mrow"><span class="mk">Patient</span><span class="mclock">10:05</span></div>
+    <div class="mwho"><b>Fatima, 34</b><span class="mloc">ER · bed 3</span></div>
+    <div class="mcc">Chills since last night; gave birth two months ago</div>
+    <div class="mnums"><div><span class="mk">Quick score</span><span class="mbig">1<small>/ 3</small></span></div><div><span class="mk">Lactate · patch</span><span class="mbig hot">2.3<small>mmol/L</small></span></div></div>
+    <svg class="mspark" viewBox="0 0 240 48" aria-hidden="true">
+      <line x1="8" x2="232" y1="${Y(2)}" y2="${Y(2)}" stroke="#E07A62" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+      <text x="8" y="${Y(2) - 4}" font-size="8.5" fill="#E07A62">alert line · 2.0</text>
+      <polyline points="${LAC_LINE.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="#ADA8B1" stroke-width="1.4"/>
+      ${LAC_LINE.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${v >= 2 ? 4 : 3}" fill="${v >= 2 ? '#E07A62' : '#ECE5DA'}"/>`).join('')}
+      <text x="${X(0)}" y="47" font-size="8" fill="#ADA8B1">09:40</text><text x="${X(5)}" y="47" font-size="8" fill="#ADA8B1" text-anchor="end">10:05</text>
+    </svg>
+    <div class="mstat"><div class="mstatus a"><i></i>Patch on · next re-score 10:15</div><div class="mstatus b" data-level="alert"><i></i>Sepsis alert · ward nurse notified</div></div>
+  </div>`;
+}
 const CHAIN = [['electrode', 'Electrode'], ['selector', 'Selector'], ['measurement', 'Measurement'], ['conditioning', 'Conditioning'], ['controller', 'Controller'], ['dashboard', 'Dashboard']];
 const PATCH = {
   backing: { n: '01', name: 'Flexible backing', line: 'A flexible circuit layer carries the needle array and routes each needle to the reader.', tech: 'The functionalised microneedle array is mounted on a flexible PCB backing with sputter-coated gold/platinum traces.' },
@@ -697,8 +714,9 @@ const VIEWS = {
         <details><summary>Technical details</summary><p>${c.tech}</p></details>`;
     },
     chainPanel() {
-      const label = S.sub === 'electrode' ? ['Electrode', 'The selected needle produces a tiny current as it senses its biomarker.'] : ['Dashboard', 'Readings stream over Bluetooth Low Energy to the clinician dashboard, where Badri re-scores the patient.'];
-      return `<p class="kick">Signal flow</p><h3>${label[0]}</h3><p class="lede">${label[1]}</p><hr><p class="fine">Illustrative signal flow.</p>`;
+      if (S.sub === 'dashboard') return `<p class="kick">Signal flow</p><h3>Dashboard</h3><p class="lede">Readings stream over Bluetooth Low Energy to the clinician dashboard, where Badri re-scores the patient.</p>
+        ${mockCard()}<p class="fine">What the nurse sees: a mock card with Fatima's numbers from the simulation, not real data.</p>`;
+      return `<p class="kick">Signal flow</p><h3>Electrode</h3><p class="lede">The selected needle produces a tiny current as it senses its biomarker.</p><hr><p class="fine">Illustrative signal flow.</p>`;
     },
     spots() { for (const [k, c] of Object.entries(COMP)) addSpot(c.n, () => worldOf(chips[k].g, V(0, chips[k].h + 0.35, 0)), () => select(k)); },
   },
@@ -739,11 +757,10 @@ const VIEWS = {
     bind() {},
     panel() {
       if (S.cycle >= 0) return `<p class="kick">One reading</p><h3>One needle at a time.</h3>
-        <p class="lede">The selector connects each sensor needle in turn to the measurement circuit: a short settling pause, then a reading.</p>
+        <p class="lede">The selector connects one sensor needle at a time: a short settling pause, then a reading.</p>
         <div id="cycCard">${cycleCard()}</div>
-        <h4>Adding up</h4><p>One dot per lactate reading, five minutes apart. With one quick-score point already (fast breathing), lactate 2 crosses the line.</p>
-        <div id="lacLine">${lacLine()}</div>
-        <p class="fine">Illustrative sequence · eight sensor needles on one 8-channel selector (address bits A2 A1 A0) · demo threshold.</p>`;
+        <h4>Adding up</h4><p>One dot per lactate reading, five minutes apart. With one quick-score point already, lactate 2 crosses the line.</p>
+        <div id="lacLine">${lacLine()}</div>`;
       if (S.dash) return `<p class="kick">To the dashboard</p><h3>When does it flag?</h3>
         <p class="lede">Readings go to the clinician dashboard over Bluetooth. Every 15 minutes Badri re-scores the patient from the quick score and the lactate.</p>
         <div class="rc"><p class="kick">Quick score · 0 to 3</p><p>One point each for fast breathing, low blood pressure and new confusion.</p></div>

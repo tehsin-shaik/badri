@@ -131,19 +131,21 @@ html.touring #dCtl { display: none; }
 .spot.on, .spot:hover { background: var(--red); color: #fff; }
 .tag { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 500 14px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; will-change: transform; }
 .tag.tip { color: var(--red-d); border-color: var(--red); }
-.cyc { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #FFF6F5; border: 1px solid rgba(184, 23, 42, 0.14); }
+.cyc { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: #FFF6F5; border: 1px solid rgba(184, 23, 42, 0.14); }
 .cyc .ch { grid-row: span 2; font: 600 38px/1 var(--serif); letter-spacing: -0.03em; color: var(--red-d); }
 .cyc .nm { font-size: 15px; font-weight: 600; color: var(--ink); }
 .cyc .bits { display: flex; gap: 6px; }
 .cyc .bit { display: flex; flex-direction: column; align-items: center; min-width: 36px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; font: 600 15px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--paper); }
 .cyc .bit small { font: 10px/1.4 var(--sans); letter-spacing: .08em; color: var(--muted); }
 .cyc .bit[data-on="1"] { background: var(--red); border-color: var(--red); color: #fff; } .cyc .bit[data-on="1"] small { color: rgba(255, 255, 255, 0.8); }
-.cyc .cysig { grid-column: 1 / -1; width: 100%; height: 44px; margin-top: 4px; }
+.cyc .cysig { grid-column: 1 / -1; width: 100%; height: 36px; margin-top: 2px; }
 .cyc .cysig path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: cysig .8s ease-out forwards; }
 @keyframes cysig { to { stroke-dashoffset: 0; } }
-.lacsvg { width: 100%; height: auto; margin-top: 8px; }
+.lacsvg { width: 100%; height: auto; margin-top: 4px; }
 #dPanel .alertline { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
-#dPanel .cyc + h4 { margin-top: 14px; }
+#dPanel .cyc + h4 { margin-top: 12px; }
+html.touring .nextpart { display: none; }
+#dPanel .lacsvg + .alertline { margin-top: 0; }
 #dPanel .alertline.on { color: var(--red-d); font-weight: 600; }
 #dPanel .rc + .rc { margin-top: 10px; }
 #dPanel .rules { margin: 6px 0 0; padding-left: 18px; font-size: 14px; } #dPanel .rules li { margin: 2px 0; }
@@ -151,6 +153,30 @@ html.touring #dCtl { display: none; }
 .ladder li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--text); opacity: .5; animation: ladder .5s ease-out forwards; }
 .ladder li:nth-child(2) { animation-delay: 1.6s; } .ladder li:nth-child(3) { animation-delay: 3.2s; } .ladder li:nth-child(4) { animation-delay: 4.8s; }
 @keyframes ladder { to { opacity: 1; background: var(--red); color: #fff; border-color: var(--red); } }
+/* mock clinician dashboard card, in the simulation's dark style */
+.mock { --mhead: #F0A6AE; --mtext: #ECE5DA; --mmuted: #ADA8B1; --mline: rgba(237, 230, 219, 0.13); --mseg: rgba(237, 230, 219, 0.08); --malert: #E07A62; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #262324; color: var(--mtext); box-shadow: 0 12px 30px rgba(40, 20, 20, 0.22); font-family: var(--sans); }
+.mock .mrow { display: flex; justify-content: space-between; align-items: baseline; }
+.mock .mk { display: block; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mmuted); }
+.mock .mclock { font: 600 14px var(--serif); color: var(--mhead); font-variant-numeric: tabular-nums; }
+.mock .mwho { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
+.mock .mwho b { font: 600 17px/1.2 var(--serif); letter-spacing: -0.02em; color: var(--mtext); }
+.mock .mloc { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--mseg); color: var(--mmuted); white-space: nowrap; }
+.mock .mcc { font-size: 12.5px; color: var(--mmuted); margin-top: 3px; }
+.mock .mnums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 8px; padding-top: 10px; border-top: 1px solid var(--mline); }
+.mock .mbig { display: block; font: 500 28px/1.05 var(--serif); letter-spacing: -0.04em; color: var(--mhead); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.mock .mbig small { font: 500 11.5px var(--sans); letter-spacing: 0; color: var(--mmuted); margin-left: 3px; }
+.mock .mbig.hot { color: var(--malert); }
+.mock .mspark { width: 100%; height: auto; display: block; margin: 2px 0 10px; }
+.mock .mspark polyline { stroke-dasharray: 300; stroke-dashoffset: 300; animation: cysig 1.6s ease-out .3s forwards; }
+.mock .mstat { display: grid; } .mock .mstat > * { grid-area: 1 / 1; }
+.mock .mstatus { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; padding: 8px 11px; border-radius: 11px; background: var(--mseg); }
+.mock .mstatus i { width: 9px; height: 9px; border-radius: 50%; background: #E06470; flex: none; }
+.mock .mstatus.a { animation: mockHide .4s ease 2.4s forwards; }
+.mock .mstatus.b { opacity: 0; background: rgba(224, 122, 98, 0.18); color: var(--malert); animation: mockShow .4s ease 2.4s forwards; }
+.mock .mstatus.b i { background: var(--malert); animation: ping 1s ease-in-out infinite; }
+@keyframes mockHide { to { opacity: 0; } } @keyframes mockShow { to { opacity: 1; } }
+@keyframes ping { 50% { transform: scale(1.5); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .mock .mspark polyline { animation: none; stroke-dashoffset: 0; } .mock .mstatus.a { display: none; } .mock .mstatus.b { opacity: 1; animation: none; } .mock .mstatus.b i { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .ladder li { animation: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cyc .cysig path { animation: none; stroke-dashoffset: 0; } }
 #tagLines { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
@@ -876,6 +902,23 @@ const COMP = {
   controller: { n: '04', name: 'Controller + Bluetooth', line: 'Reads the signal, applies calibration and sends results to the clinician dashboard.', part: 'Seeed Studio XIAO nRF52840', tech: 'Ultra-low-power MCU handling local ADC conversion, calibration factor matching and Bluetooth Low Energy streaming.' },
   power: { n: '05', name: 'Power', line: 'A small cell keeps the reusable reader running between patches.', part: 'Coin cell or rechargeable battery (to be chosen)', tech: 'Sealed with the electronics inside a splash-proof, low-profile housing.' },
 };
+function mockCard() {
+  const X = (i) => 14 + i * 42, Y = (v) => 40 - (v - 1.4) / 1.1 * 30;
+  return `<div class="mock" role="img" aria-label="Mock clinician dashboard card for Fatima: quick score 1 of 3, lactate 2.3, sepsis alert">
+    <div class="mrow"><span class="mk">Patient</span><span class="mclock">10:05</span></div>
+    <div class="mwho"><b>Fatima, 34</b><span class="mloc">ER · bed 3</span></div>
+    <div class="mcc">Chills since last night; gave birth two months ago</div>
+    <div class="mnums"><div><span class="mk">Quick score</span><span class="mbig">1<small>/ 3</small></span></div><div><span class="mk">Lactate · patch</span><span class="mbig hot">2.3<small>mmol/L</small></span></div></div>
+    <svg class="mspark" viewBox="0 0 240 48" aria-hidden="true">
+      <line x1="8" x2="232" y1="${Y(2)}" y2="${Y(2)}" stroke="#E07A62" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+      <text x="8" y="${Y(2) - 4}" font-size="8.5" fill="#E07A62">alert line · 2.0</text>
+      <polyline points="${LAC_LINE.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="#ADA8B1" stroke-width="1.4"/>
+      ${LAC_LINE.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${v >= 2 ? 4 : 3}" fill="${v >= 2 ? '#E07A62' : '#ECE5DA'}"/>`).join('')}
+      <text x="${X(0)}" y="47" font-size="8" fill="#ADA8B1">09:40</text><text x="${X(5)}" y="47" font-size="8" fill="#ADA8B1" text-anchor="end">10:05</text>
+    </svg>
+    <div class="mstat"><div class="mstatus a"><i></i>Patch on · next re-score 10:15</div><div class="mstatus b" data-level="alert"><i></i>Sepsis alert · ward nurse notified</div></div>
+  </div>`;
+}
 const CHAIN = [['electrode', 'Electrode'], ['selector', 'Selector'], ['measurement', 'Measurement'], ['conditioning', 'Conditioning'], ['controller', 'Controller'], ['dashboard', 'Dashboard']];
 const PATCH = {
   backing: { n: '01', name: 'Flexible backing', line: 'A flexible circuit layer carries the needle array and routes each needle to the reader.', tech: 'The functionalised microneedle array is mounted on a flexible PCB backing with sputter-coated gold/platinum traces.' },
@@ -1039,8 +1082,9 @@ const VIEWS = {
         <details><summary>Technical details</summary><p>${c.tech}</p></details>`;
     },
     chainPanel() {
-      const label = S.sub === 'electrode' ? ['Electrode', 'The selected needle produces a tiny current as it senses its biomarker.'] : ['Dashboard', 'Readings stream over Bluetooth Low Energy to the clinician dashboard, where Badri re-scores the patient.'];
-      return `<p class="kick">Signal flow</p><h3>${label[0]}</h3><p class="lede">${label[1]}</p><hr><p class="fine">Illustrative signal flow.</p>`;
+      if (S.sub === 'dashboard') return `<p class="kick">Signal flow</p><h3>Dashboard</h3><p class="lede">Readings stream over Bluetooth Low Energy to the clinician dashboard, where Badri re-scores the patient.</p>
+        ${mockCard()}<p class="fine">What the nurse sees: a mock card with Fatima's numbers from the simulation, not real data.</p>`;
+      return `<p class="kick">Signal flow</p><h3>Electrode</h3><p class="lede">The selected needle produces a tiny current as it senses its biomarker.</p><hr><p class="fine">Illustrative signal flow.</p>`;
     },
     spots() { for (const [k, c] of Object.entries(COMP)) addSpot(c.n, () => worldOf(chips[k].g, V(0, chips[k].h + 0.35, 0)), () => select(k)); },
   },
@@ -1081,11 +1125,10 @@ const VIEWS = {
     bind() {},
     panel() {
       if (S.cycle >= 0) return `<p class="kick">One reading</p><h3>One needle at a time.</h3>
-        <p class="lede">The selector connects each sensor needle in turn to the measurement circuit: a short settling pause, then a reading.</p>
+        <p class="lede">The selector connects one sensor needle at a time: a short settling pause, then a reading.</p>
         <div id="cycCard">${cycleCard()}</div>
-        <h4>Adding up</h4><p>One dot per lactate reading, five minutes apart. With one quick-score point already (fast breathing), lactate 2 crosses the line.</p>
-        <div id="lacLine">${lacLine()}</div>
-        <p class="fine">Illustrative sequence · eight sensor needles on one 8-channel selector (address bits A2 A1 A0) · demo threshold.</p>`;
+        <h4>Adding up</h4><p>One dot per lactate reading, five minutes apart. With one quick-score point already, lactate 2 crosses the line.</p>
+        <div id="lacLine">${lacLine()}</div>`;
       if (S.dash) return `<p class="kick">To the dashboard</p><h3>When does it flag?</h3>
         <p class="lede">Readings go to the clinician dashboard over Bluetooth. Every 15 minutes Badri re-scores the patient from the quick score and the lactate.</p>
         <div class="rc"><p class="kick">Quick score · 0 to 3</p><p>One point each for fast breathing, low blood pressure and new confusion.</p></div>

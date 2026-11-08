@@ -131,19 +131,21 @@ html.touring #dCtl { display: none; }
 .spot.on, .spot:hover { background: var(--red); color: #fff; }
 .tag { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 500 14px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; will-change: transform; }
 .tag.tip { color: var(--red-d); border-color: var(--red); }
-.cyc { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #FFF6F5; border: 1px solid rgba(184, 23, 42, 0.14); }
+.cyc { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: #FFF6F5; border: 1px solid rgba(184, 23, 42, 0.14); }
 .cyc .ch { grid-row: span 2; font: 600 38px/1 var(--serif); letter-spacing: -0.03em; color: var(--red-d); }
 .cyc .nm { font-size: 15px; font-weight: 600; color: var(--ink); }
 .cyc .bits { display: flex; gap: 6px; }
 .cyc .bit { display: flex; flex-direction: column; align-items: center; min-width: 36px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; font: 600 15px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--paper); }
 .cyc .bit small { font: 10px/1.4 var(--sans); letter-spacing: .08em; color: var(--muted); }
 .cyc .bit[data-on="1"] { background: var(--red); border-color: var(--red); color: #fff; } .cyc .bit[data-on="1"] small { color: rgba(255, 255, 255, 0.8); }
-.cyc .cysig { grid-column: 1 / -1; width: 100%; height: 44px; margin-top: 4px; }
+.cyc .cysig { grid-column: 1 / -1; width: 100%; height: 36px; margin-top: 2px; }
 .cyc .cysig path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: cysig .8s ease-out forwards; }
 @keyframes cysig { to { stroke-dashoffset: 0; } }
-.lacsvg { width: 100%; height: auto; margin-top: 8px; }
+.lacsvg { width: 100%; height: auto; margin-top: 4px; }
 #dPanel .alertline { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
-#dPanel .cyc + h4 { margin-top: 14px; }
+#dPanel .cyc + h4 { margin-top: 12px; }
+html.touring .nextpart { display: none; }
+#dPanel .lacsvg + .alertline { margin-top: 0; }
 #dPanel .alertline.on { color: var(--red-d); font-weight: 600; }
 #dPanel .rc + .rc { margin-top: 10px; }
 #dPanel .rules { margin: 6px 0 0; padding-left: 18px; font-size: 14px; } #dPanel .rules li { margin: 2px 0; }
@@ -151,6 +153,30 @@ html.touring #dCtl { display: none; }
 .ladder li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--text); opacity: .5; animation: ladder .5s ease-out forwards; }
 .ladder li:nth-child(2) { animation-delay: 1.6s; } .ladder li:nth-child(3) { animation-delay: 3.2s; } .ladder li:nth-child(4) { animation-delay: 4.8s; }
 @keyframes ladder { to { opacity: 1; background: var(--red); color: #fff; border-color: var(--red); } }
+/* mock clinician dashboard card, in the simulation's dark style */
+.mock { --mhead: #F0A6AE; --mtext: #ECE5DA; --mmuted: #ADA8B1; --mline: rgba(237, 230, 219, 0.13); --mseg: rgba(237, 230, 219, 0.08); --malert: #E07A62; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #262324; color: var(--mtext); box-shadow: 0 12px 30px rgba(40, 20, 20, 0.22); font-family: var(--sans); }
+.mock .mrow { display: flex; justify-content: space-between; align-items: baseline; }
+.mock .mk { display: block; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mmuted); }
+.mock .mclock { font: 600 14px var(--serif); color: var(--mhead); font-variant-numeric: tabular-nums; }
+.mock .mwho { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
+.mock .mwho b { font: 600 17px/1.2 var(--serif); letter-spacing: -0.02em; color: var(--mtext); }
+.mock .mloc { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--mseg); color: var(--mmuted); white-space: nowrap; }
+.mock .mcc { font-size: 12.5px; color: var(--mmuted); margin-top: 3px; }
+.mock .mnums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 8px; padding-top: 10px; border-top: 1px solid var(--mline); }
+.mock .mbig { display: block; font: 500 28px/1.05 var(--serif); letter-spacing: -0.04em; color: var(--mhead); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.mock .mbig small { font: 500 11.5px var(--sans); letter-spacing: 0; color: var(--mmuted); margin-left: 3px; }
+.mock .mbig.hot { color: var(--malert); }
+.mock .mspark { width: 100%; height: auto; display: block; margin: 2px 0 10px; }
+.mock .mspark polyline { stroke-dasharray: 300; stroke-dashoffset: 300; animation: cysig 1.6s ease-out .3s forwards; }
+.mock .mstat { display: grid; } .mock .mstat > * { grid-area: 1 / 1; }
+.mock .mstatus { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; padding: 8px 11px; border-radius: 11px; background: var(--mseg); }
+.mock .mstatus i { width: 9px; height: 9px; border-radius: 50%; background: #E06470; flex: none; }
+.mock .mstatus.a { animation: mockHide .4s ease 2.4s forwards; }
+.mock .mstatus.b { opacity: 0; background: rgba(224, 122, 98, 0.18); color: var(--malert); animation: mockShow .4s ease 2.4s forwards; }
+.mock .mstatus.b i { background: var(--malert); animation: ping 1s ease-in-out infinite; }
+@keyframes mockHide { to { opacity: 0; } } @keyframes mockShow { to { opacity: 1; } }
+@keyframes ping { 50% { transform: scale(1.5); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .mock .mspark polyline { animation: none; stroke-dashoffset: 0; } .mock .mstatus.a { display: none; } .mock .mstatus.b { opacity: 1; animation: none; } .mock .mstatus.b i { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .ladder li { animation: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cyc .cysig path { animation: none; stroke-dashoffset: 0; } }
 #tagLines { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
