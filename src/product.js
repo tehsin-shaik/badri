@@ -559,7 +559,7 @@ const labelsEl = $('labels');
 const leader = $('leader');
 const hotspots = $('hotspots');
 const tagLines = $('tagLines').querySelector('path');
-const heroCopy = $('heroCopy'), layersCopy = $('layersCopy');
+const heroCopy = $('heroCopy');
 const labelEls = {};
 for (const id of Object.keys(PART_INFO)) {
   const b = document.createElement('button');
@@ -932,10 +932,8 @@ function pick(e) {
 
 /* ---------- layout ---------- */
 let W = 1, H = 1;
-let copyRight = 0;
 function resize() {
   W = host.clientWidth; H = host.clientHeight;
-  const lc = layersCopy.getBoundingClientRect(); copyRight = lc.left + layersCopy.scrollWidth;
   renderer.setSize(W, H, false);
   camera.aspect = W / H; camera.updateProjectionMatrix();
 }
@@ -956,7 +954,7 @@ function targets() {
     const el = lerp(0.6, 0.36, e);
     T.tgt.set(0, lerp(0.9, 0.4, e) + (n ? lerp(4.6, 6.4, e) : 0), 0);
     T.cam.set(0, T.tgt.y + Math.sin(el) * d, Math.cos(el) * d);
-    T.shift = n ? 0 : lerp(0.2, 0.1, e);
+    T.shift = n ? 0 : lerp(0.2, 0, e);
     T.vshift = 0;
     yaw = -0.62 + S.auto * (1 - e);
     if (hoverPart && e > 0.5) parts[hoverPart].tg = 1;
@@ -1027,9 +1025,6 @@ function updateOverlays() {
     heroCopy.style.opacity = 1 - smooth(0.06, 0.2, S.p);
     heroCopy.style.transform = `translateY(${-40 * smooth(0.06, 0.2, S.p)}px)`;
     heroCopy.style.visibility = S.p > 0.22 ? 'hidden' : 'visible';
-    const lc = smooth(0.34, 0.5, S.p);
-    layersCopy.style.opacity = lc; layersCopy.style.transform = `translateY(${30 * (1 - lc)}px)`;
-    layersCopy.style.visibility = lc < 0.02 ? 'hidden' : 'visible';
     document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.go === 'exploded') === (S.p > 0.5))));
     $('scrollHint').style.opacity = 1 - smooth(0.02, 0.1, S.p);
   }

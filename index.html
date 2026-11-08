@@ -53,20 +53,14 @@ html.in-detail #stage canvas { touch-action: none; }
 .copy { position: absolute; left: var(--pad); top: 0; bottom: 0; width: min(560px, 42vw); display: flex; flex-direction: column; justify-content: center; z-index: 3; pointer-events: none; }
 .copy > * { pointer-events: auto; }
 .copy { align-items: flex-start; }
-.copy.layers { width: min(470px, 34vw); }
 .copy.hero { width: min(720px, 50vw); }
 .copy.hero .display { font-size: clamp(40px, 4.8vw, 84px); }
-.copy.layers .display { font-size: clamp(42px, 5vw, 84px); }
 .kick { font: 600 13px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
 .kick span { font-weight: 700; }
 .display { font-size: clamp(46px, 6.4vw, 104px); line-height: 0.98; letter-spacing: -0.035em; }
 .copy p.lead { font-size: clamp(16px, 1.35vw, 20px); color: var(--text); max-width: 40ch; margin: 22px 0 30px; }
 .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 .note { margin-top: 22px; font-size: 14px; color: var(--muted); }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; background: var(--paper); box-shadow: 0 6px 24px rgba(80, 30, 30, 0.06); }
-.seg button { border: 0; background: transparent; padding: 10px 26px; border-radius: 999px; cursor: pointer; font-size: 16px; }
-.seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
-.layers .hint { margin-top: 18px; font-size: 14px; color: var(--muted); }
 .strip { position: absolute; left: var(--pad); right: var(--pad); bottom: 0; z-index: 3; display: flex; gap: clamp(16px, 4vw, 70px); align-items: center; padding: 18px 0 22px; border-top: 1px solid var(--line); font: 500 clamp(15px, 1.3vw, 19px) var(--serif); color: var(--ink); }
 .strip b { color: var(--red); font-family: var(--sans); font-weight: 600; margin-right: 8px; }
 .strip .sh { margin-left: auto; font: 14px var(--sans); color: var(--muted); }
@@ -227,14 +221,11 @@ html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); w
   .nav { justify-content: space-between; }
   .nav .btn { padding: 9px 16px; font-size: 14px; }
   .copy { width: auto; right: var(--pad); top: 72px; bottom: auto; justify-content: flex-start; }
-  .copy.layers { width: auto; }
-  .display, .copy.layers .display { font-size: clamp(30px, 9vw, 44px); }
+  .display { font-size: clamp(30px, 9vw, 44px); }
   .copy p.lead { margin: 10px 0 14px; font-size: 15px; }
   .ctas { gap: 8px; }
   .copy .btn { padding: 9px 16px; font-size: 14px; }
   .copy .note { margin-top: 12px; font-size: 12.5px; }
-  .seg button { padding: 8px 18px; font-size: 14px; }
-  .layers .hint { margin-top: 10px; font-size: 13px; }
   .strip { display: none; }
   .drag { display: none; }
   .plabel { padding: 4px 10px; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--line); max-width: 220px; }
@@ -289,12 +280,6 @@ html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); w
         <p class="note">No wearable sepsis patch exists on the market today · Research prototype</p>
       </div>
 
-      <div class="copy layers" id="layersCopy" style="opacity:0;visibility:hidden">
-        <h2 class="display">A closer look.<br>Layer by layer.</h2>
-        <p class="lead">Explore the proposed components behind the Badri patch.</p>
-        <div class="seg" role="group" aria-label="View"><button type="button" data-go="assembled" aria-pressed="false">Assembled</button><button type="button" data-go="exploded" aria-pressed="true">Exploded</button></div>
-        <p class="hint">Click any part to look inside, or <button type="button" class="linkbtn" data-tour>play the guided tour ▶</button></p>
-      </div>
 
       <div class="drag" id="scrollHint" aria-hidden="true">
         <svg width="38" height="18" viewBox="0 0 38 18"><path d="M5 9c0-3 6-5 14-5s14 2 14 5-6 5-14 5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M27 1l5 3-4 4M11 17l-5-3 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
@@ -916,7 +901,7 @@ const labelsEl = $('labels');
 const leader = $('leader');
 const hotspots = $('hotspots');
 const tagLines = $('tagLines').querySelector('path');
-const heroCopy = $('heroCopy'), layersCopy = $('layersCopy');
+const heroCopy = $('heroCopy');
 const labelEls = {};
 for (const id of Object.keys(PART_INFO)) {
   const b = document.createElement('button');
@@ -1289,10 +1274,8 @@ function pick(e) {
 
 /* ---------- layout ---------- */
 let W = 1, H = 1;
-let copyRight = 0;
 function resize() {
   W = host.clientWidth; H = host.clientHeight;
-  const lc = layersCopy.getBoundingClientRect(); copyRight = lc.left + layersCopy.scrollWidth;
   renderer.setSize(W, H, false);
   camera.aspect = W / H; camera.updateProjectionMatrix();
 }
@@ -1313,7 +1296,7 @@ function targets() {
     const el = lerp(0.6, 0.36, e);
     T.tgt.set(0, lerp(0.9, 0.4, e) + (n ? lerp(4.6, 6.4, e) : 0), 0);
     T.cam.set(0, T.tgt.y + Math.sin(el) * d, Math.cos(el) * d);
-    T.shift = n ? 0 : lerp(0.2, 0.1, e);
+    T.shift = n ? 0 : lerp(0.2, 0, e);
     T.vshift = 0;
     yaw = -0.62 + S.auto * (1 - e);
     if (hoverPart && e > 0.5) parts[hoverPart].tg = 1;
@@ -1384,9 +1367,6 @@ function updateOverlays() {
     heroCopy.style.opacity = 1 - smooth(0.06, 0.2, S.p);
     heroCopy.style.transform = `translateY(${-40 * smooth(0.06, 0.2, S.p)}px)`;
     heroCopy.style.visibility = S.p > 0.22 ? 'hidden' : 'visible';
-    const lc = smooth(0.34, 0.5, S.p);
-    layersCopy.style.opacity = lc; layersCopy.style.transform = `translateY(${30 * (1 - lc)}px)`;
-    layersCopy.style.visibility = lc < 0.02 ? 'hidden' : 'visible';
     document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.go === 'exploded') === (S.p > 0.5))));
     $('scrollHint').style.opacity = 1 - smooth(0.02, 0.1, S.p);
   }
