@@ -832,7 +832,7 @@ function targets() {
     T.shift = n ? 0 : -0.16;
     // the model owns the left column below the heading: nudge it down and back a little on short windows
     const room = n ? 1 : clamp(1 + (900 - H) / 900, 1, 1.3);
-    T.vshift = n ? 0 : 0.08;
+    T.vshift = n ? 0 : TR.on ? 0.04 : 0.08;
     const lift = n ? -1.2 : 0;
     if (S.mode === 'array') {
       parts.array.tf = 1; parts.array.ty = 0; T.flip = 1; T.arrScale = 1.55; yaw = -0.4; pitch = 0.08;
@@ -852,7 +852,12 @@ function targets() {
       const d = fit(n ? 40 : 34); T.tgt.set(0, 0.4 + lift, 0); T.cam.set(0, T.tgt.y + d * 0.62, d * 0.78);
     }
   }
-  if (S.mode !== 'scroll' && !n) { const room = clamp(1 + (900 - H) / 900, 1, 1.3); T.cam.sub(T.tgt).multiplyScalar(room).add(T.tgt); }
+  if (S.mode !== 'scroll' && !n) {
+    // fill the left column; back off a little on short windows and while the tour bar is showing
+    const near = TR.on ? 0.88 : 0.8;
+    const room = clamp(near + (900 - H) / 900 * 0.4, near, near * 1.3);
+    T.cam.sub(T.tgt).multiplyScalar(room).add(T.tgt);
+  }
   T.yaw = yaw + S.dragYaw; T.pitch = pitch + S.dragPitch;
 }
 
