@@ -598,7 +598,7 @@ const VIEWS = {
       const i = CHAIN.findIndex(([k]) => k === S.sub);
       return `<p class="kick"><span>${c.n}</span> / Selected component</p><h3>${c.name}</h3><p class="lede">${c.line}</p><hr>
         <h4>Proposed component</h4><p>${c.part}</p>
-        <div class="flow"><span>${CHAIN[i - 1] ? CHAIN[i - 1][1] : ''}</span><b>→</b><span class="on">${CHAIN[i][1]}</span><b>→</b><span>${CHAIN[i + 1] ? CHAIN[i + 1][1] : ''}</span></div>
+        ${i < 0 ? '' : `<div class="flow"><span>${CHAIN[i - 1] ? CHAIN[i - 1][1] : ''}</span><b>→</b><span class="on">${CHAIN[i][1]}</span><b>→</b><span>${CHAIN[i + 1] ? CHAIN[i + 1][1] : ''}</span></div>`}
         <details><summary>Technical details</summary><p>${c.tech}</p></details>`;
     },
     chainPanel() {
@@ -684,19 +684,19 @@ document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click'
 
 /* ---------- guided tour ---------- */
 const TOUR = [
-  { p: 0, dur: 4.5, t: 'Meet Badri', c: 'A disposable microneedle patch and a clinician dashboard that keep reading between blood tests.' },
-  { p: 1, dur: 5, t: 'Four layers', c: 'You keep the reader cover and electronics. The sensing array and adhesive base are thrown away after use.' },
-  { mode: 'cover', sub: 'housing', dur: 4.5, t: 'Reader cover', c: 'A low-profile, splash-proof shell you reuse with every new patch.' },
-  { mode: 'cover', sub: 'inside', dur: 3.5, t: 'Under the cover', c: 'Lift it off and the electronics module sits underneath.' },
-  { mode: 'module', sub: 'selector', signal: true, dur: 7.5, t: 'From sensing to signal', c: 'Follow one reading from a needle, through the selector and measurement circuit, out over Bluetooth.' },
-  { mode: 'module', sub: 'power', dur: 3.5, t: 'Power', c: 'A small cell runs the reader between patches.' },
-  { mode: 'array', sub: 'lac', dur: 5.5, t: 'Lactate', c: 'The first target. An enzyme coating turns lactate into a tiny current.' },
-  { mode: 'array', sub: 'pct', dur: 4.5, t: 'PCT', c: 'Antibodies catch procalcitonin, which rises with bacterial infection.' },
-  { mode: 'array', sub: 'il6', dur: 4.5, t: 'IL-6', c: 'An early inflammation messenger, caught the same way.' },
-  { mode: 'array', sub: 'pre', dur: 4.5, t: 'Presepsin', c: 'Engineered binders catch it; binding changes the surface charge.' },
-  { mode: 'adhesive', sub: 'adhesive', place: true, dur: 5, t: 'Where it meets the skin', c: 'The array sits in the adhesive window, needles through to the skin.' },
-  { mode: 'adhesive', sub: 'connection', dur: 3.5, t: 'Reader connection', c: 'Gold pads meet spring contacts under the reader when it clicks on.' },
-  { p: 0, dur: 4.5, t: "That's Badri", c: 'Now see it catch sepsis early in a simulated hospital.', end: true },
+  { p: 0, dur: 3, t: 'Meet Badri', c: 'A disposable microneedle patch and a clinician dashboard that keep reading between blood tests.' },
+  { p: 1, dur: 3, t: 'Four layers', c: 'You keep the reader cover and electronics. The sensing array and adhesive base are thrown away after use.' },
+  { mode: 'cover', sub: 'housing', dur: 2.5, t: 'Reader cover', c: 'A low-profile, splash-proof shell you reuse with every new patch.' },
+  { mode: 'cover', sub: 'inside', dur: 2.5, t: 'Under the cover', c: 'Lift it off and the electronics module sits underneath.' },
+  { mode: 'module', sub: 'selector', signal: true, dur: 5, t: 'From sensing to signal', c: 'Follow one reading from a needle, through the selector and measurement circuit, out over Bluetooth.' },
+  { mode: 'module', sub: 'power', dur: 2.5, t: 'Power', c: 'A small cell runs the reader between patches.' },
+  { mode: 'array', sub: 'lac', dur: 3.5, t: 'Lactate', c: 'The first target. An enzyme coating turns lactate into a tiny current.' },
+  { mode: 'array', sub: 'pct', dur: 3, t: 'PCT', c: 'Antibodies catch procalcitonin, which rises with bacterial infection.' },
+  { mode: 'array', sub: 'il6', dur: 3, t: 'IL-6', c: 'An early inflammation messenger, caught the same way.' },
+  { mode: 'array', sub: 'pre', dur: 3, t: 'Presepsin', c: 'Engineered binders catch it; binding changes the surface charge.' },
+  { mode: 'adhesive', sub: 'adhesive', place: true, dur: 3.5, t: 'Where it meets the skin', c: 'The array sits in the adhesive window, needles through to the skin.' },
+  { mode: 'adhesive', sub: 'connection', dur: 2.5, t: 'Reader connection', c: 'Gold pads meet spring contacts under the reader when it clicks on.' },
+  { p: 0, dur: 3, t: "That's Badri", c: 'Now see it catch sepsis early in a simulated hospital.', end: true },
 ];
 const tourEl = $('tour');
 const TR = { on: false, playing: false, i: 0, t: 0, from: 0 };
@@ -920,7 +920,7 @@ let last = performance.now(), visible = true;
 new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(host);
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const real = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, real); last = now;
   if (!visible && S.mode === 'scroll') return;
   const k = reduceMotion ? 1 : 1 - Math.exp(-dt * 5.5);
   const kSlow = reduceMotion ? 1 : 1 - Math.exp(-dt * 3.2);
@@ -930,8 +930,8 @@ function frame(now) {
     if (!reduceMotion && now - lastInteract > 2500) S.auto += dt * 0.18 * (1 - smooth(0.1, 0.3, S.p));
     S.auto = ((S.auto + Math.PI) % (Math.PI * 2)) - Math.PI;
   }
-  if (S.placeAnim >= 0) { S.placeAnim += dt * 0.8; if (S.placeAnim > 3.2) S.placeAnim = -1; }
-  tourTick(dt);
+  if (S.placeAnim >= 0) { S.placeAnim += dt * 1.1; if (S.placeAnim > 3.2) S.placeAnim = -1; }
+  tourTick(real);
   targets();
   S.cam.lerp(T.cam, kSlow); S.tgt.lerp(T.tgt, kSlow);
   S.shift = lerp(S.shift, T.shift, kSlow); S.vshift = lerp(S.vshift, T.vshift, kSlow);
@@ -960,7 +960,7 @@ function frame(now) {
   const pulseOn = (Math.sin(t * 4) + 1) / 2;
   for (const [id, c] of Object.entries(chips)) setGlow(c.mats, S.mode === 'module' && S.sub === id ? 0.25 + pulseOn * 0.35 : (S.mode === 'scroll' && hoverPart === 'module' ? 0.06 : 0));
   if (S.signal >= 0) {
-    S.signal += dt / 4.2;
+    S.signal += dt / 3;
     const s = Math.min(1, S.signal);
     pulse.position.copy(curve.getPointAt(Math.min(1, s / 0.92)));
     pulseMat.opacity = s < 0.95 ? 1 : 0; halo.material.opacity = pulseMat.opacity;
