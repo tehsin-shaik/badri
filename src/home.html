@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Badri · Sepsis, caught between blood tests.</title>
+<meta name="description" content="Badri: a disposable microneedle patch and clinician dashboard that keep reading between blood tests, so sepsis reassessment and escalation happen on time. Explore the prototype, then try the hospital simulation.">
+<link rel="icon" type="image/svg+xml" href="assets/badri-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F2EE; --bg2: #F1E9E3; --paper: #FFFCFA; --ink: #1D1919; --text: #3A3434; --muted: #6E6565;
+  --line: rgba(29, 25, 25, 0.12); --red: #B8172A; --red-d: #8F1121; --red-soft: rgba(184, 23, 42, 0.08);
+  --serif: 'Source Serif 4', Georgia, serif; --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad: clamp(18px, 3.2vw, 44px); color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: auto; }
+html.in-detail { overflow: hidden; }
+body { margin: 0; background: radial-gradient(1200px 800px at 70% 30%, #FBF7F4, var(--bg) 60%); color: var(--text); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; margin: 0; }
+
+/* nav */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 14px var(--pad); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #8A0A22; }
+.logo img { width: 46px; height: auto; display: block; }
+.logo .wm { font: 500 28px/1 var(--sans); letter-spacing: -0.02em; }
+.logo .ar { font: 600 17px/1 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; margin-top: 4px; }
+.links { display: flex; gap: clamp(16px, 3vw, 44px); margin: 0 auto; }
+.links a { font: 500 17px var(--serif); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.links a:hover, .links a[aria-current="true"] { color: var(--red); border-color: var(--red); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 12px 24px; font-weight: 500; font-size: 16px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, transform .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.red:hover { background: var(--red-d); }
+.btn.line { border-color: var(--red); color: var(--red); }
+.btn.line:hover { background: var(--red-soft); }
+.btn.sm { padding: 8px 16px; font-size: 14px; }
+
+/* prototype scroll stage */
+#prototype { position: relative; height: 380vh; }
+.sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(48% 58% at 64% 54%, #FCEFEA 0%, rgba(252, 239, 234, 0) 72%); }
+html.in-detail .sticky { background: radial-gradient(44% 56% at 36% 56%, #FCEFEA 0%, rgba(252, 239, 234, 0) 72%); }
+#stage { position: absolute; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+html.in-detail #stage canvas { touch-action: none; }
+.copy { position: absolute; left: var(--pad); top: 0; bottom: 0; width: min(560px, 42vw); display: flex; flex-direction: column; justify-content: center; z-index: 3; pointer-events: none; }
+.copy > * { pointer-events: auto; }
+.copy { align-items: flex-start; }
+.copy.layers { width: min(470px, 34vw); }
+.copy.hero { width: min(720px, 50vw); }
+.copy.hero .display { font-size: clamp(40px, 4.8vw, 84px); }
+.copy.layers .display { font-size: clamp(42px, 5vw, 84px); }
+.kick { font: 600 13px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+.kick span { font-weight: 700; }
+.display { font-size: clamp(46px, 6.4vw, 104px); line-height: 0.98; letter-spacing: -0.035em; }
+.copy p.lead { font-size: clamp(16px, 1.35vw, 20px); color: var(--text); max-width: 40ch; margin: 22px 0 30px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; background: var(--paper); box-shadow: 0 6px 24px rgba(80, 30, 30, 0.06); }
+.seg button { border: 0; background: transparent; padding: 10px 26px; border-radius: 999px; cursor: pointer; font-size: 16px; }
+.seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.layers .hint { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.strip { position: absolute; left: var(--pad); right: var(--pad); bottom: 0; z-index: 3; display: flex; gap: clamp(16px, 4vw, 70px); align-items: center; padding: 18px 0 22px; border-top: 1px solid var(--line); font: 500 clamp(15px, 1.3vw, 19px) var(--serif); color: var(--ink); }
+.strip b { color: var(--red); font-family: var(--sans); font-weight: 600; margin-right: 8px; }
+.strip .sh { margin-left: auto; font: 14px var(--sans); color: var(--muted); }
+.drag { position: absolute; z-index: 3; right: calc(var(--pad) + 18vw); bottom: 92px; font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; pointer-events: none; }
+#labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.plabel { position: absolute; left: 0; top: 0; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: transparent; border: 0; cursor: pointer; padding: 6px 8px; border-radius: 12px; max-width: 360px; pointer-events: auto; will-change: transform; }
+.plabel .n { font: 600 22px var(--sans); color: var(--red); line-height: 1.3; }
+.plabel b { display: block; font: 600 clamp(22px, 2vw, 30px)/1.2 var(--serif); color: var(--ink); letter-spacing: -0.02em; }
+.plabel .kind { display: inline-block; vertical-align: middle; margin-left: 8px; font: 600 10.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; font-style: normal; border-radius: 999px; padding: 4px 8px; border: 1.5px solid currentColor; color: var(--red); }
+.plabel .kind.reusable { color: #6E6565; }
+.plabel small { display: block; font-size: 15px; color: var(--text); margin-top: 4px; }
+.plabel em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--red); margin-top: 6px; opacity: 0; transform: translateY(-4px); transition: .2s; }
+.plabel:hover em, .plabel.hot em, .plabel:focus-visible em { opacity: 1; transform: none; }
+.plabel:hover b, .plabel.hot b { color: var(--red); }
+#leader { position: absolute; inset: 0; z-index: 3; pointer-events: none; width: 100%; height: 100%; }
+#leader path { fill: none; stroke: #4a4242; stroke-width: 1; }
+.foot-note { position: absolute; left: var(--pad); bottom: 22px; z-index: 3; font-size: 14px; color: var(--muted); }
+
+/* detail views */
+.detail { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.detail > * { pointer-events: auto; }
+.dhead { position: absolute; left: var(--pad); top: 88px; max-width: min(520px, 38vw); }
+.back { border: 0; background: transparent; color: var(--red); font-size: 17px; cursor: pointer; padding: 6px 0; margin-bottom: 10px; display: inline-flex; gap: 10px; }
+.dhead h2 { font-size: clamp(34px, 3.6vw, 60px); line-height: 1.0; letter-spacing: -0.03em; }
+.dhead p { font-size: clamp(15px, 1.2vw, 18px); margin: 10px 0 0; color: var(--text); }
+#dSide { position: absolute; right: var(--pad); top: 92px; bottom: 34px; width: min(460px, 32vw); display: flex; flex-direction: column; background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 20px 60px rgba(80, 30, 30, 0.07); overflow: hidden; }
+#dCtl { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 24px 14px; border-bottom: 1px solid var(--line); }
+html.touring #dCtl { display: none; }
+.ctlrow { display: flex; gap: 10px; flex-wrap: wrap; }
+.chips, .seg2 { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1px solid #8f8585; background: var(--paper); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14.5px; transition: .15s; }
+.chips button:hover { border-color: var(--red); color: var(--red); }
+.chips button[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.seg2 { gap: 0; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--paper); }
+.seg2 button { border: 0; background: transparent; border-radius: 999px; padding: 8px 18px; font-size: 14px; cursor: pointer; }
+.seg2 button[aria-selected="true"] { background: var(--red); color: #fff; }
+.fine { font-size: 12.5px; color: var(--muted); margin: 0; }
+.chain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; }
+.chain ol { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; flex-wrap: wrap; }
+.chain li { font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.chain li + li::before { content: '→'; color: var(--red); }
+.chain li.on { font-weight: 600; color: var(--ink); text-decoration: underline 2px var(--red); text-underline-offset: 6px; }
+#dPanel { flex: 1; min-height: 0; overflow: auto; padding: 22px 24px 26px; }
+#dPanel h3 { font-size: clamp(30px, 2.6vw, 42px); line-height: 1.02; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+#dPanel h4 { font-size: 22px; margin: 20px 0 4px; }
+#dPanel p { margin: 6px 0; }
+#dPanel .lede { font-size: 17px; margin-top: 12px; }
+#dPanel hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 4px; }
+#dPanel .fine { text-align: left; margin-top: 16px; }
+#dPanel details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+#dPanel summary { cursor: pointer; color: var(--red); font-weight: 500; }
+#dPanel .mono { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+#dPanel .btn { margin-top: 14px; }
+.rgrid { display: grid; gap: 12px; margin-top: 18px; }
+.rc { background: #FFF6F5; border: 1px solid rgba(184, 23, 42, 0.14); border-radius: 16px; padding: 14px 16px; }
+.rc .kick { font-size: 11px; margin: 0 0 4px; color: var(--red-d); }
+#dPanel .rc h4 { font: 700 17px/1.3 var(--sans); color: #7E0E1A; margin: 0; letter-spacing: -0.01em; }
+#dPanel .rc p { font-size: 14px; margin: 6px 0 0; }
+.pill { font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--c, var(--red)); border: 1.5px solid var(--c, var(--red)); border-radius: 999px; padding: 5px 12px; }
+.needle-svg { width: 100%; height: auto; margin: 8px 0 0; }
+.flow { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+.flow span { border: 1px solid #8f8585; border-radius: 999px; padding: 6px 12px; min-height: 30px; }
+.flow span:empty { display: none; }
+.flow span.on { background: var(--red); border-color: var(--red); color: #fff; }
+.flow b { color: var(--red); }
+#hotspots { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.spot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--red); background: var(--paper); color: var(--red); font: 600 13px var(--sans); cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), 0 6px 18px rgba(80, 30, 30, 0.12); will-change: transform; transition: background .2s, color .2s; }
+.spot.on, .spot:hover { background: var(--red); color: #fff; }
+
+/* sections */
+section.band { padding: clamp(80px, 10vw, 140px) var(--pad); position: relative; z-index: 2; }
+.band h2 { font-size: clamp(38px, 4.6vw, 68px); line-height: 1.02; max-width: 16ch; }
+.band .sub { font-size: 19px; max-width: 54ch; margin: 18px 0 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; counter-reset: s; }
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.step b { color: var(--red); font-weight: 600; }
+.step h3 { font-size: 25px; margin: 14px 0 8px; line-height: 1.15; }
+.step p { margin: 0; font-size: 15.5px; }
+.esc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-size: 13px; }
+.esc span { background: var(--red-soft); color: var(--red-d); border-radius: 999px; padding: 4px 10px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px; }
+.cta h2 { max-width: 18ch; }
+footer { padding: 26px var(--pad) 34px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; font-size: 14px; color: var(--muted); position: relative; z-index: 2; background: var(--bg); }
+
+
+/* hide scroll-page layers while a part is open */
+html.in-detail .copy, html.in-detail #labels, html.in-detail #leader, html.in-detail .strip, html.in-detail .drag { display: none; }
+html.touring .strip, html.touring .drag { display: none; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--red); cursor: pointer; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.note a { color: var(--red); text-underline-offset: 3px; }
+.nextpart { display: block; margin-top: 22px; border: 0; border-top: 1px solid var(--line); background: none; width: 100%; text-align: left; padding: 14px 0 0; color: var(--red); font-weight: 500; cursor: pointer; }
+.tour { position: absolute; z-index: 9; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(760px, calc(100% - 20px)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 20px; padding: 12px 16px 14px; box-shadow: 0 18px 50px rgba(80, 30, 30, 0.12); display: flex; flex-direction: column; gap: 10px; }
+.tour .segs { display: flex; gap: 4px; }
+.tour .segs i { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.tour .segs i b { display: block; height: 100%; width: 0; background: var(--red); }
+.tour .segs i.done b { width: 100% !important; }
+.tour .tbody { display: flex; align-items: center; gap: 14px; }
+.tour .tcap { flex: 1; min-width: 0; }
+.tour .tcap b { display: block; font: 600 20px var(--serif); color: var(--ink); }
+.tour .tcap span { font-size: 14.5px; color: var(--text); }
+.tour .tbtns { display: flex; gap: 6px; }
+.tour .tbtns button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; min-width: 40px; height: 40px; cursor: pointer; font-size: 18px; }
+.tour .tbtns .pp { min-width: 74px; font-size: 14px; background: var(--red); color: #fff; border-color: var(--red); }
+.tour .tbtns .x { font-size: 14px; }
+.tour #tourEnd { align-self: flex-start; }
+@media (max-width: 899px) {
+  .tour { bottom: 10px; padding: 10px 12px; }
+  .tour .tcap b { font-size: 17px; } .tour .tcap span { font-size: 13px; }
+  html.touring #dSide { bottom: 118px; max-height: 32vh; }
+}
+
+/* short windows: keep heading, chips, tour bar and model apart */
+html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); width: min(680px, calc(100% - min(460px, 32vw) - var(--pad) * 3)); }
+@media (min-width: 900px) and (max-height: 760px) {
+  .dhead { top: 72px; max-width: min(460px, 34vw); }
+  .dhead h2 { font-size: 30px; } .dhead h2 br { display: none; }
+  .dhead p { font-size: 14px; margin-top: 6px; }
+  .back { font-size: 15px; margin-bottom: 4px; }
+  .seg2 button { padding: 6px 14px; font-size: 13px; }
+  #dSide { top: 72px; bottom: 14px; }
+  #dPanel { padding: 14px 18px 18px; } #dCtl { padding: 14px 18px 10px; gap: 6px; }
+  #dPanel h3 { font-size: 30px; } #dPanel h4 { font-size: 18px; margin: 12px 0 2px; } #dPanel p { font-size: 14px; } #dPanel .lede { font-size: 15px; }
+  .needle-svg { max-height: 110px; }
+  .tour { padding: 8px 14px 10px; gap: 6px; } .tour .tcap b { font-size: 16px; } .tour .tcap span { font-size: 13px; }
+}
+
+/* narrow screens */
+@media (max-width: 899px) {
+  .links { display: none; }
+  .nav { justify-content: space-between; }
+  .nav .btn { padding: 9px 16px; font-size: 14px; }
+  .copy { width: auto; right: var(--pad); top: 72px; bottom: auto; justify-content: flex-start; }
+  .copy.layers { width: auto; }
+  .display, .copy.layers .display { font-size: clamp(30px, 9vw, 44px); }
+  .copy p.lead { margin: 10px 0 14px; font-size: 15px; }
+  .ctas { gap: 8px; }
+  .copy .btn { padding: 9px 16px; font-size: 14px; }
+  .copy .note { margin-top: 12px; font-size: 12.5px; }
+  .seg button { padding: 8px 18px; font-size: 14px; }
+  .layers .hint { margin-top: 10px; font-size: 13px; }
+  .strip { display: none; }
+  .drag { display: none; }
+  .plabel { padding: 4px 10px; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--line); max-width: 220px; }
+  .plabel .n { font-size: 14px; } .plabel b { font-size: 16px; } .plabel small, .plabel em { display: none; } .plabel .kind { font-size: 9px; padding: 3px 6px; margin-left: 5px; }
+
+  .foot-note { display: none; }
+  .dhead { top: 74px; right: var(--pad); max-width: none; }
+  .dhead h2 { font-size: 34px; } .dhead h2 br { display: none; } .dhead p { font-size: 15px; margin-top: 6px; }
+  #dSide { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 46vh; border-radius: 18px; }
+  #dPanel { padding: 12px 16px 16px; } #dPanel h3 { font-size: 26px; }
+  #dCtl { padding: 10px 12px 8px; gap: 6px; align-items: stretch; }
+  .ctlrow, .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .seg2 { flex: none; }
+  .chips button { padding: 7px 14px; font-size: 14px; flex: none; }
+  .chain { display: none; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .btn, .plabel em { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#prototype" aria-label="Badri home">
+    <img src="assets/badri-mark.svg" alt="" width="46" height="35">
+    <span class="wm">badri</span><span class="ar" lang="ar" dir="rtl">بدري</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#prototype" aria-current="true">Prototype</a>
+    <a href="#how">How it works</a>
+    <a href="#reads">What it reads</a>
+  </nav>
+  <a class="btn red" href="simulation.html">Try it out ↗</a>
+</header>
+
+<main>
+  <section id="prototype" aria-label="The Badri patch prototype">
+    <div class="sticky">
+      <div id="stage" aria-label="3D model of the Badri patch. Drag to rotate."></div>
+      <svg id="leader" aria-hidden="true"><path d=""/></svg>
+      <div id="labels"></div>
+      <div id="hotspots"></div>
+
+      <div class="copy hero" id="heroCopy">
+        <p class="kick">For emergency department clinicians</p>
+        <h1 class="display">Sepsis, caught<br>between blood tests.</h1>
+        <p class="lead">Badri is a disposable microneedle patch with a clinician dashboard. It keeps reading between blood draws, so reassessment and escalation happen on time, not at the next lab result.</p>
+        <div class="ctas"><button class="btn red" type="button" data-tour>Take the guided tour ▶</button><button class="btn" type="button" data-go="exploded">Explore the layers ↓</button></div>
+        <p class="note"><a href="simulation.html">Or jump straight to the simulation ↗</a></p>
+        <p class="note">No wearable sepsis patch exists on the market today · Research prototype</p>
+      </div>
+
+      <div class="copy layers" id="layersCopy" style="opacity:0;visibility:hidden">
+        <h2 class="display">A closer look.<br>Layer by layer.</h2>
+        <p class="lead">Explore the proposed components behind the Badri patch.</p>
+        <div class="seg" role="group" aria-label="View"><button type="button" data-go="assembled" aria-pressed="false">Assembled</button><button type="button" data-go="exploded" aria-pressed="true">Exploded</button></div>
+        <p class="hint">Click any part to look inside, or <button type="button" class="linkbtn" data-tour>play the guided tour ▶</button></p>
+      </div>
+
+      <div class="drag" id="scrollHint" aria-hidden="true">
+        <svg width="38" height="18" viewBox="0 0 38 18"><path d="M5 9c0-3 6-5 14-5s14 2 14 5-6 5-14 5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M27 1l5 3-4 4M11 17l-5-3 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        Drag to explore · scroll to open it up
+      </div>
+      <div class="strip" id="strip">
+        <span><b>01</b>Disposable microneedle patch</span><span><b>02</b>Reusable wireless reader</span><span><b>03</b>Clinician dashboard</span>
+        <span class="sh">Scroll to discover ↓</span>
+      </div>
+
+      <div class="tour" id="tour" hidden role="region" aria-label="Guided tour">
+        <div class="segs" id="tourSegs"></div>
+        <div class="tbody"><div class="tcap"><b id="tourT"></b><span id="tourC"></span></div>
+          <div class="tbtns"><button type="button" id="tourPrev" aria-label="Previous step">‹</button><button type="button" id="tourPlay" class="pp">Pause</button><button type="button" id="tourNext" aria-label="Next step">›</button><button type="button" id="tourExit" class="x" aria-label="Exit tour">✕</button></div>
+        </div>
+        <a class="btn red sm" id="tourEnd" href="simulation.html" hidden>Try the simulation ↗</a>
+      </div>
+
+      <div class="detail" id="detail" hidden>
+        <div class="dhead">
+          <button type="button" class="back" id="back">← Back to exploded view</button>
+          <h2 id="dTitle"></h2>
+          <p id="dSub"></p>
+        </div>
+        <aside id="dSide"><div id="dCtl"></div><div id="dPanel" aria-live="polite"></div></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <p class="kick">How it works</p>
+    <h2>From triage to the first hour.</h2>
+    <p class="sub">Badri watches the patients who are close to the line, so a turn towards sepsis is caught early and the right people are called.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Triage scores everyone</h3><p>Breathing, blood pressure and alertness give a quick score on arrival.</p></div>
+      <div class="step"><b>02</b><h3>Near the line? Patch on</h3><p>A disposable microneedle patch goes on, with the reusable reader clicked on top.</p></div>
+      <div class="step"><b>03</b><h3>Reads every 5 minutes</h3><p>The patch reads lactate from the fluid under the skin, and Badri re-scores the patient on a schedule.</p></div>
+      <div class="step"><b>04</b><h3>The alert escalates</h3><p>If the score crosses the line, the alarm climbs until someone answers, while the first-hour clock runs.</p><div class="esc"><span>Ward nurse</span><span>ER doctor</span><span>Physician</span><span>ICU</span></div></div>
+    </div>
+  </section>
+
+
+  <section class="band cta">
+    <div><p class="kick">Try it out</p><h2>See Badri catch sepsis in a simulated hospital.</h2></div>
+    <a class="btn red" href="simulation.html">Try the simulation ↗</a>
+  </section>
+</main>
+
+<footer>
+  <span>Concept illustration · Architecture subject to validation · Not a medical device</span>
+  <span>Built for the 3rd MedBio Hackathon, Khalifa University, November 2026</span>
+</footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+/*__PRODUCT__*/
+</script>
+</body>
+</html>

@@ -4,42 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Badri Sepsis Simulation</title>
+<link rel="icon" type="image/svg+xml" href="assets/badri-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Palette: Stowe White, Wild Dove, Deep Lake, Red Ochre, Raku. --alert is a functional alarm colour added for the sepsis alarm only. */
-  --stowe: #EDE6DB; --dove: #7F7A83; --lake: #1C5469; --ochre: #BF8945; --raku: #5B595A;
+  /* Palette shared with the prototype page: cream, crimson and burgundy. --alert is the functional alarm colour. */
+  --stowe: #F7F2EE; --dove: #7F7A83; --lake: #8A0A22; --ochre: #B8172A; --raku: #5B595A;
   --bg: var(--stowe);
-  --paper: rgba(250, 247, 242, 0.88);
-  --paper-solid: #FAF7F2;
+  --paper: rgba(255, 252, 250, 0.88);
+  --paper-solid: #FFFCFA;
   --head: var(--lake);
-  --text: #3E3C3D;
-  --muted: #6F6A73;
-  --line: rgba(91, 89, 90, 0.16);
-  --seg: rgba(91, 89, 90, 0.08);
+  --text: #3A3434;
+  --muted: #6E6565;
+  --line: rgba(29, 25, 25, 0.12);
+  --seg: rgba(29, 25, 25, 0.06);
   --primary: var(--lake);
-  --on-primary: #F7F3EC;
+  --on-primary: #FFF6F4;
   --warm: var(--ochre);
   --alert: #A8432F;
   --alert-soft: rgba(168, 67, 47, 0.1);
-  --shadow: 0 10px 34px rgba(28, 84, 105, 0.1), 0 1px 2px rgba(28, 84, 105, 0.06);
+  --shadow: 0 10px 34px rgba(138, 10, 34, 0.08), 0 1px 2px rgba(138, 10, 34, 0.06);
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --display: 'Source Serif 4', Georgia, serif;
   --arabic: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1D1C1D; --paper: rgba(38, 37, 38, 0.88); --paper-solid: #262526; --head: #9CCBDB; --text: #ECE5DA; --muted: #ADA8B1;
-    --line: rgba(237, 230, 219, 0.13); --seg: rgba(237, 230, 219, 0.08); --primary: #9CCBDB; --on-primary: #10252D; --warm: #D6A15F;
+    --bg: #1D1A1A; --paper: rgba(38, 35, 36, 0.88); --paper-solid: #262324; --head: #F0A6AE; --text: #ECE5DA; --muted: #ADA8B1;
+    --line: rgba(237, 230, 219, 0.13); --seg: rgba(237, 230, 219, 0.08); --primary: #F0A6AE; --on-primary: #2D1014; --warm: #E06470;
     --alert: #E07A62; --alert-soft: rgba(224, 122, 98, 0.15); --shadow: 0 10px 34px rgba(0, 0, 0, 0.35); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1D1C1D; --paper: rgba(38, 37, 38, 0.88); --paper-solid: #262526; --head: #9CCBDB; --text: #ECE5DA; --muted: #ADA8B1;
-  --line: rgba(237, 230, 219, 0.13); --seg: rgba(237, 230, 219, 0.08); --primary: #9CCBDB; --on-primary: #10252D; --warm: #D6A15F;
+  --bg: #1D1A1A; --paper: rgba(38, 35, 36, 0.88); --paper-solid: #262324; --head: #F0A6AE; --text: #ECE5DA; --muted: #ADA8B1;
+  --line: rgba(237, 230, 219, 0.13); --seg: rgba(237, 230, 219, 0.08); --primary: #F0A6AE; --on-primary: #2D1014; --warm: #E06470;
   --alert: #E07A62; --alert-soft: rgba(224, 122, 98, 0.15); --shadow: 0 10px 34px rgba(0, 0, 0, 0.35); color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -62,10 +63,10 @@ button, input { font: inherit; color: inherit; }
 
 /* top bar */
 .top { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 16px 22px; }
-.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.mark { width: 34px; height: 34px; flex: none; }
-.name { font: 600 21px/1 var(--display); letter-spacing: -0.04em; color: var(--head); display: flex; align-items: baseline; gap: 8px; }
-.name span { font: 600 18px/1 var(--arabic); letter-spacing: 0; color: var(--warm); }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; color: inherit; }
+.mark { width: 42px; height: auto; flex: none; }
+.name { font: 500 24px/1 var(--font); letter-spacing: -0.02em; color: var(--head); display: flex; align-items: baseline; gap: 8px; }
+.name span { font: 600 15px/1 var(--arabic); letter-spacing: 0; color: var(--head); }
 .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
 .seg { margin-left: auto; display: flex; gap: 2px; padding: 4px; background: var(--paper); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
 .seg button { border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; min-height: 36px; }
@@ -226,18 +227,13 @@ body.ended .caption { visibility: hidden; }
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 
 <header class="top">
-  <div class="brand">
-    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
-      <rect width="34" height="34" rx="10" fill="#1C5469"/>
-      <path d="M8 21.5a9 9 0 0 1 18 0z" fill="#BF8945"/>
-      <rect x="6" y="21.5" width="22" height="2" rx="1" fill="#EDE6DB"/>
-      <rect x="10" y="25.5" width="14" height="1.6" rx=".8" fill="#EDE6DB" opacity=".55"/>
-    </svg>
+  <a class="brand" href="index.html" title="Back to the Badri prototype">
+    <img class="mark" src="assets/badri-mark.svg" alt="">
     <div>
-      <div class="name">Badri <span lang="ar" dir="rtl">بدري</span></div>
+      <div class="name">badri <span lang="ar" dir="rtl">بدري</span></div>
       <div class="sub">Sepsis early warning · a simulated hospital</div>
     </div>
-  </div>
+  </a>
   <nav class="seg" id="cases" role="tablist" aria-label="Choose a case"></nav>
 </header>
 
