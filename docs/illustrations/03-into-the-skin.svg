@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<title>Skin fluid, without a blood draw</title>
+<rect width="2560" height="1440" fill="#F7F2EE"/>
+<text x="655.00" y="138.00" fill="#2B2525" font-family="Segoe Print" font-size="76" font-weight="700">Skin fluid, without a blood draw</text>
+<text x="770.50" y="218.00" fill="#6E6565" font-family="Segoe UI" font-size="34" font-weight="400">The proposed tips stop in the dermis, above the larger blood vessels</text>
+<rect x="110" y="490" width="1130" height="95" rx="4" fill="#EDD0C2" stroke="#2B2525" stroke-width="3"/>
+<rect x="110" y="585" width="1130" height="345" rx="4" fill="#F0DDD5" stroke="#2B2525" stroke-width="3"/>
+<rect x="110" y="930" width="1130" height="150" rx="4" fill="#EBD8AD" stroke="#2B2525" stroke-width="3"/>
+<rect x="330" y="370" width="455" height="110" rx="35" fill="#F0DAB3" stroke="#2B2525" stroke-width="4"/>
+<polyline points="350.00,463.00 763.00,464.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="396.35,475.00 418.35,475.00 407.35,528.00 396.35,475.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="396.35,475.00 418.35,475.00 407.35,528.00" fill="#C0182B" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="496.45,475.00 518.45,475.00 507.45,528.00 496.45,475.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="496.45,475.00 518.45,475.00 507.45,528.00" fill="#2F6BD8" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="596.55,475.00 618.55,475.00 607.55,528.00 596.55,475.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="596.55,475.00 618.55,475.00 607.55,528.00" fill="#8A4CD6" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="696.65,475.00 718.65,475.00 707.65,528.00 696.65,475.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="696.65,475.00 718.65,475.00 707.65,528.00" fill="#B67A14" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="387.00,480.00 413.00,480.00 400.00,692.00 387.00,480.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="387.00,480.00 413.00,480.00 400.00,692.00" fill="#DDD3C8" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="395.00,646.00 405.00,646.00 400.00,692.00 395.00,646.00" fill="none" stroke="#C0182B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="395.00,646.00 405.00,646.00 400.00,692.00" fill="#C0182B" stroke="#C0182B" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="492.00,480.00 518.00,480.00 505.00,692.00 492.00,480.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="492.00,480.00 518.00,480.00 505.00,692.00" fill="#DDD3C8" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="500.00,646.00 510.00,646.00 505.00,692.00 500.00,646.00" fill="none" stroke="#2F6BD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500.00,646.00 510.00,646.00 505.00,692.00" fill="#2F6BD8" stroke="#2F6BD8" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="597.00,480.00 623.00,480.00 610.00,692.00 597.00,480.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="597.00,480.00 623.00,480.00 610.00,692.00" fill="#DDD3C8" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="605.00,646.00 615.00,646.00 610.00,692.00 605.00,646.00" fill="none" stroke="#8A4CD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="605.00,646.00 615.00,646.00 610.00,692.00" fill="#8A4CD6" stroke="#8A4CD6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="702.00,480.00 728.00,480.00 715.00,692.00 702.00,480.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="702.00,480.00 728.00,480.00 715.00,692.00" fill="#DDD3C8" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="710.00,646.00 720.00,646.00 715.00,692.00 710.00,646.00" fill="none" stroke="#B67A14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="710.00,646.00 720.00,646.00 715.00,692.00" fill="#B67A14" stroke="#B67A14" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="244.5" cy="756.0" rx="14.5" ry="9.0" fill="#F7F2EE" stroke="#A8978B" stroke-width="2"/>
+<ellipse cx="379.5" cy="789.0" rx="14.5" ry="9.0" fill="#F7F2EE" stroke="#A8978B" stroke-width="2"/>
+<ellipse cx="594.5" cy="763.0" rx="14.5" ry="9.0" fill="#F7F2EE" stroke="#A8978B" stroke-width="2"/>
+<ellipse cx="764.5" cy="795.0" rx="14.5" ry="9.0" fill="#F7F2EE" stroke="#A8978B" stroke-width="2"/>
+<ellipse cx="899.5" cy="754.0" rx="14.5" ry="9.0" fill="#F7F2EE" stroke="#A8978B" stroke-width="2"/>
+<ellipse cx="1034.5" cy="794.0" rx="14.5" ry="9.0" fill="#F7F2EE" stroke="#A8978B" stroke-width="2"/>
+<polyline points="180.00,866.00 400.00,843.00 620.00,868.00 900.00,851.00 1190.00,873.00" fill="none" stroke="#8A0A22" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="700.00,863.00 772.00,899.00 995.00,905.00" fill="none" stroke="#8A0A22" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138.00" y="538.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="400">Epidermis</text>
+<text x="138.00" y="628.00" fill="#2B2525" font-family="Segoe Print" font-size="36" font-weight="700">Dermis</text>
+<text x="138.00" y="1002.00" fill="#2B2525" font-family="Segoe Print" font-size="36" font-weight="400">Fat</text>
+<text x="824.00" y="833.00" fill="#8A0A22" font-family="Segoe Print" font-size="30" font-weight="400">Larger blood vessels</text>
+<text x="794.00" y="629.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="400">Interstitial fluid</text>
+<polyline points="800.00,649.00 754.00,690.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="805.00,494.00 805.00,690.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="792.00,494.00 818.00,494.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="792.00,690.00 818.00,690.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="840.00" y="736.00" fill="#C0182B" font-family="Segoe Print" font-size="38" font-weight="700">0.7 mm</text>
+<text x="840.00" y="786.00" fill="#6E6565" font-family="Segoe Print" font-size="28" font-weight="400">Design target</text>
+<polyline points="1090.00,363.50 1091.95,333.60 1103.00,311.50 1125.10,305.00 1145.25,314.75 1154.35,344.00 1151.75,383.00 1140.05,403.15 1109.50,404.45 1094.55,392.75 1090.00,363.50" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1090.00,363.50 1091.95,333.60 1103.00,311.50 1125.10,305.00 1145.25,314.75 1154.35,344.00 1151.75,383.00 1140.05,403.15 1109.50,404.45 1094.55,392.75" fill="#2B2525" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1114.6999999999998" cy="336.52500000000003" rx="2.6" ry="2.9250000000000003" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<ellipse cx="1134.85" cy="336.52500000000003" rx="2.6" ry="2.9250000000000003" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<polyline points="1109.50,402.50 1104.95,431.75 1094.55,433.70" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1138.75,402.50 1147.85,431.10 1160.20,432.40" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1094.00,364.00 1046.00,407.00 994.00,436.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="971.5" cy="457.5" rx="37.5" ry="37.5" fill="#F7F2EE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="991.00,484.00 1020.00,513.00" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271.02" y="1133.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">14 needles: 2 per marker + 2 Ag/AgCl reference + 2 counter + 2 anchors</text>
+<text x="1395.00" y="354.00" fill="#2B2525" font-family="Segoe Print" font-size="43" font-weight="700">Why these early markers?</text>
+<ellipse cx="1407.5" cy="440.5" rx="7.5" ry="7.5" fill="#C0182B" stroke="#C0182B" stroke-width="1"/>
+<text x="1440.00" y="454.00" fill="#C0182B" font-family="Segoe Print" font-size="39" font-weight="700">Lactate</text>
+<text x="1735.00" y="456.00" fill="#C0182B" font-family="Segoe Print" font-size="34" font-weight="400">Hour-1 sepsis bundle</text>
+<text x="1440.00" y="510.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">Lactate oxidase → current</text>
+<ellipse cx="1407.5" cy="600.5" rx="7.5" ry="7.5" fill="#8A4CD6" stroke="#8A4CD6" stroke-width="1"/>
+<text x="1440.00" y="613.00" fill="#8A4CD6" font-family="Segoe Print" font-size="39" font-weight="700">IL-6</text>
+<text x="1735.00" y="615.00" fill="#8A4CD6" font-family="Segoe Print" font-size="34" font-weight="400">Peaks within 2 h</text>
+<text x="1440.00" y="670.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">Antibody sensor · under investigation</text>
+<polyline points="1735.00,636.00 1945.00,636.00" fill="none" stroke="#8A4CD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1407.5" cy="760.5" rx="7.5" ry="7.5" fill="#B67A14" stroke="#B67A14" stroke-width="1"/>
+<text x="1440.00" y="776.00" fill="#B67A14" font-family="Segoe Print" font-size="39" font-weight="700">Presepsin</text>
+<text x="1735.00" y="774.00" fill="#B67A14" font-family="Segoe Print" font-size="34" font-weight="400">Rises within 2–3 h</text>
+<text x="1440.00" y="830.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">Affimer sensor · under investigation</text>
+<polyline points="1735.00,796.00 2045.00,796.00" fill="none" stroke="#B67A14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1407.5" cy="920.5" rx="7.5" ry="7.5" fill="#2F6BD8" stroke="#2F6BD8" stroke-width="1"/>
+<text x="1440.00" y="934.00" fill="#2F6BD8" font-family="Segoe Print" font-size="39" font-weight="700">PCT</text>
+<text x="1735.00" y="934.00" fill="#2F6BD8" font-family="Segoe Print" font-size="34" font-weight="400">Rises within 2–4 h</text>
+<text x="1440.00" y="990.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">Antibody sensor · under investigation</text>
+<polyline points="1735.00,956.00 2145.00,956.00" fill="none" stroke="#2F6BD8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1400.00" y="1107.00" fill="#6E6565" font-family="Segoe Print" font-size="32" font-weight="400">CRP excluded: rises over 1–2 days</text>
+<text x="799.00" y="1243.00" fill="#8A0A22" font-family="Segoe Print" font-size="62" font-weight="700">Early markers. No blood draw.</text>
+<polyline points="100.00,1315.00 2460.00,1317.00" fill="none" stroke="#D8CECA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100.00" y="1361.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Literature timing as stated in repo · Skin-fluid performance unvalidated; interstitial fluid can lag blood.</text>
+<text x="100.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Design target · Concept prototype, not a medical device.</text>
+<text x="1814.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Illustrative scale · Needles drawn far larger than real.</text>
+</svg>

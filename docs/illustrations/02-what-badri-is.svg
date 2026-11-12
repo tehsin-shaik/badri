@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<title>Disposable sensing, reusable electronics</title>
+<rect width="2560" height="1440" fill="#F7F2EE"/>
+<text x="669.00" y="135.00" fill="#2B2525" font-family="Segoe Print" font-size="76" font-weight="700">One patch. Keep the electronics.</text>
+<text x="754.00" y="218.00" fill="#6E6565" font-family="Segoe UI" font-size="34" font-weight="400">Disposable microneedle patch + reusable reader + clinician dashboard</text>
+<polyline points="180.00,517.50 183.75,460.00 205.00,417.50 247.50,405.00 286.25,423.75 303.75,480.00 298.75,555.00 276.25,593.75 217.50,596.25 188.75,573.75 180.00,517.50" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="180.00,517.50 183.75,460.00 205.00,417.50 247.50,405.00 286.25,423.75 303.75,480.00 298.75,555.00 276.25,593.75 217.50,596.25 188.75,573.75" fill="#2B2525" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="227.5" cy="465.625" rx="5.0" ry="5.625" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<ellipse cx="266.25" cy="465.625" rx="5.0" ry="5.625" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<polyline points="217.50,592.50 208.75,648.75 188.75,652.50" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="273.75,592.50 291.25,647.50 315.00,650.00" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="204.00,505.00 344.00,365.00 426.00,357.00" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300.00,510.00 390.00,415.00 467.00,405.00" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="340" width="455" height="110" rx="35" fill="#FFFDFC" stroke="#2B2525" stroke-width="4"/>
+<polyline points="470.00,433.00 883.00,434.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="659.30,391.70 713.90,391.70" fill="none" stroke="#C0182B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="545" width="455" height="110" rx="35" fill="#8A0A22" stroke="#2B2525" stroke-width="4"/>
+<polyline points="470.00,638.00 883.00,639.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="515.0" y="575.0" width="70.41666666666666" height="38.0" rx="3" fill="#CBB8AC" stroke="#2B2525" stroke-width="3"/>
+<rect x="645.0" y="568.0" width="70.41666666666666" height="38.0" rx="3" fill="#CBB8AC" stroke="#2B2525" stroke-width="3"/>
+<rect x="775.0" y="585.0" width="70.41666666666666" height="38.0" rx="3" fill="#CBB8AC" stroke="#2B2525" stroke-width="3"/>
+<polyline points="585.42,595.00 642.83,595.00" fill="none" stroke="#DAB881" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="715.42,595.00 772.83,605.00" fill="none" stroke="#DAB881" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="450" y="750" width="455" height="110" rx="35" fill="#F0DAB3" stroke="#2B2525" stroke-width="4"/>
+<polyline points="470.00,843.00 883.00,844.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="516.35,855.00 538.35,855.00 527.35,908.00 516.35,855.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="516.35,855.00 538.35,855.00 527.35,908.00" fill="#C0182B" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="616.45,855.00 638.45,855.00 627.45,908.00 616.45,855.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="616.45,855.00 638.45,855.00 627.45,908.00" fill="#2F6BD8" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="716.55,855.00 738.55,855.00 727.55,908.00 716.55,855.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="716.55,855.00 738.55,855.00 727.55,908.00" fill="#8A4CD6" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="816.65,855.00 838.65,855.00 827.65,908.00 816.65,855.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="816.65,855.00 838.65,855.00 827.65,908.00" fill="#B67A14" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<rect x="450" y="980" width="455" height="110" rx="35" fill="#EDE3D7" stroke="#2B2525" stroke-width="4"/>
+<polyline points="470.00,1073.00 883.00,1074.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550.1" y="1000" width="254.8" height="70" rx="15" fill="#F7F2EE" stroke="#2B2525" stroke-width="3"/>
+<polyline points="920.00,390.00 1040.00,390.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070.00" y="388.00" fill="#2B2525" font-family="Segoe Print" font-size="43" font-weight="700">Reader cover</text>
+<text x="1070.00" y="447.00" fill="#8A0A22" font-family="Segoe Print" font-size="33" font-weight="400">Reusable</text>
+<polyline points="920.00,595.00 1040.00,595.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070.00" y="593.00" fill="#2B2525" font-family="Segoe Print" font-size="43" font-weight="700">Electronics module</text>
+<text x="1070.00" y="652.00" fill="#8A0A22" font-family="Segoe Print" font-size="33" font-weight="400">Reusable</text>
+<polyline points="920.00,800.00 1040.00,800.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070.00" y="796.00" fill="#2B2525" font-family="Segoe Print" font-size="43" font-weight="700">Sensing array</text>
+<text x="1070.00" y="857.00" fill="#C0182B" font-family="Segoe Print" font-size="33" font-weight="400">Disposable</text>
+<polyline points="920.00,1030.00 1040.00,1030.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070.00" y="1028.00" fill="#2B2525" font-family="Segoe Print" font-size="43" font-weight="700">Adhesive base</text>
+<text x="1070.00" y="1087.00" fill="#C0182B" font-family="Segoe Print" font-size="33" font-weight="400">Disposable</text>
+<text x="554.50" y="325.00" fill="#6E6565" font-family="Segoe Print" font-size="30" font-weight="400">Reusable reader</text>
+<text x="549.00" y="945.00" fill="#6E6565" font-family="Segoe Print" font-size="30" font-weight="400">Disposable patch</text>
+<rect x="1935" y="480" width="390" height="260" rx="15" fill="#F7F2EE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="2130.00,740.00 2130.00,780.00 2024.70,780.00 2235.30,780.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1960.00,662.00 2044.20,641.20 2110.50,654.20 2188.50,578.80 2300.00,552.80" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1935.50" y="863.00" fill="#2B2525" font-family="Segoe Print" font-size="40" font-weight="700">Clinician dashboard</text>
+<polyline points="1660.00,525.00 1880.00,525.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1860.69,535.55 1880.00,525.00 1860.69,514.45" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1671.00" y="470.00" fill="#6E6565" font-family="Segoe Print" font-size="30" font-weight="400">Bluetooth LE</text>
+<text x="1986.00" y="952.00" fill="#6E6565" font-family="Segoe Print" font-size="34" font-weight="400">For ED clinicians</text>
+<text x="666.50" y="1243.00" fill="#8A0A22" font-family="Segoe Print" font-size="62" font-weight="700">Disposable sensing. Reusable electronics.</text>
+<polyline points="100.00,1315.00 2460.00,1317.00" fill="none" stroke="#D8CECA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100.00" y="1361.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Design target · Proposed layers and reuse; materials and assembly remain to be validated.</text>
+<text x="100.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Design target · Concept prototype, not a medical device.</text>
+<text x="1814.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Illustrative scale · Needles drawn far larger than real.</text>
+</svg>

@@ -1,0 +1,908 @@
+{
+  "01-the-gap": [
+    [
+      "The gap between blood tests",
+      76,
+      739.0,
+      72,
+      1082.0
+    ],
+    [
+      "Emergency department \u00b7 A fictional patient can change between routine checks",
+      34,
+      687.4921875,
+      192,
+      1185.015625
+    ],
+    [
+      "Triage",
+      50,
+      283.5,
+      530,
+      157.0
+    ],
+    [
+      "Fatima, 34",
+      32,
+      133,
+      615,
+      184.0
+    ],
+    [
+      "Two months after childbirth",
+      32,
+      133,
+      675,
+      461.0
+    ],
+    [
+      "Chills + fast breathing",
+      32,
+      133,
+      735,
+      354.0
+    ],
+    [
+      "quick score 1 of 3",
+      38,
+      133,
+      803,
+      343.0
+    ],
+    [
+      "No triage alarm",
+      32,
+      133,
+      866,
+      260.0
+    ],
+    [
+      "Next vitals /",
+      38,
+      2115.0,
+      542,
+      240.0
+    ],
+    [
+      "blood draw",
+      38,
+      2128.0,
+      600,
+      214.0
+    ],
+    [
+      "Reassessment line",
+      32,
+      694,
+      631,
+      287.0
+    ],
+    [
+      "Change happens here",
+      40,
+      1095.5,
+      390,
+      429.0
+    ],
+    [
+      "Illustrative deterioration",
+      31,
+      795,
+      893,
+      386.0
+    ],
+    [
+      "Hours between checks",
+      40,
+      1079.0,
+      1053,
+      442.0
+    ],
+    [
+      "Sepsis can be missed in the gap.",
+      62,
+      781.5,
+      1190,
+      997.0
+    ],
+    [
+      "Assumption \u00b7 Fictional case and qualitative curve; no measured patient results or fixed ED check interval.",
+      28,
+      100,
+      1340,
+      1284.03125
+    ],
+    [
+      "Design target \u00b7 Concept prototype, not a medical device.",
+      28,
+      100,
+      1384,
+      694.0
+    ]
+  ],
+  "02-what-badri-is": [
+    [
+      "One patch. Keep the electronics.",
+      76,
+      669.0,
+      72,
+      1222.0
+    ],
+    [
+      "Disposable microneedle patch + reusable reader + clinician dashboard",
+      34,
+      754.0,
+      192,
+      1052.0
+    ],
+    [
+      "Reader cover",
+      43,
+      1070,
+      352,
+      280.0
+    ],
+    [
+      "Reusable",
+      33,
+      1070,
+      418,
+      139.0
+    ],
+    [
+      "Electronics module",
+      43,
+      1070,
+      557,
+      403.0
+    ],
+    [
+      "Reusable",
+      33,
+      1070,
+      623,
+      139.0
+    ],
+    [
+      "Sensing array",
+      43,
+      1070,
+      762,
+      296.0
+    ],
+    [
+      "Disposable",
+      33,
+      1070,
+      828,
+      168.0
+    ],
+    [
+      "Adhesive base",
+      43,
+      1070,
+      992,
+      292.0
+    ],
+    [
+      "Disposable",
+      33,
+      1070,
+      1058,
+      168.0
+    ],
+    [
+      "Reusable reader",
+      30,
+      554.5,
+      300,
+      241.0
+    ],
+    [
+      "Disposable patch",
+      30,
+      549.0,
+      920,
+      252.0
+    ],
+    [
+      "Clinician dashboard",
+      40,
+      1935.5,
+      828,
+      389.0
+    ],
+    [
+      "Bluetooth LE",
+      30,
+      1671.0,
+      445,
+      198.0
+    ],
+    [
+      "For ED clinicians",
+      34,
+      1986.0,
+      924,
+      288.0
+    ],
+    [
+      "Disposable sensing. Reusable electronics.",
+      62,
+      666.5,
+      1190,
+      1227.0
+    ],
+    [
+      "Design target \u00b7 Proposed layers and reuse; materials and assembly remain to be validated.",
+      28,
+      100,
+      1340,
+      1109.0
+    ],
+    [
+      "Design target \u00b7 Concept prototype, not a medical device.",
+      28,
+      100,
+      1384,
+      694.0
+    ],
+    [
+      "Illustrative scale \u00b7 Needles drawn far larger than real.",
+      28,
+      1814.0,
+      1384,
+      646.0
+    ]
+  ],
+  "03-into-the-skin": [
+    [
+      "Skin fluid, without a blood draw",
+      76,
+      655.0,
+      72,
+      1250.0
+    ],
+    [
+      "The proposed tips stop in the dermis, above the larger blood vessels",
+      34,
+      770.5,
+      192,
+      1019.0
+    ],
+    [
+      "Epidermis",
+      32,
+      138,
+      511,
+      162.0
+    ],
+    [
+      "Dermis",
+      36,
+      138,
+      600,
+      127.0
+    ],
+    [
+      "Fat",
+      36,
+      138,
+      976,
+      59.0
+    ],
+    [
+      "Larger blood vessels",
+      30,
+      824,
+      808,
+      300.0
+    ],
+    [
+      "Interstitial fluid",
+      30,
+      794,
+      603,
+      240.0
+    ],
+    [
+      "0.7 mm",
+      38,
+      840,
+      710,
+      156.0
+    ],
+    [
+      "Design target",
+      28,
+      840,
+      763,
+      190.0
+    ],
+    [
+      "14 needles: 2 per marker + 2 Ag/AgCl reference + 2 counter + 2 anchors",
+      30,
+      271.015625,
+      1110,
+      958.984375
+    ],
+    [
+      "Why these early markers?",
+      43,
+      1395,
+      318,
+      560.0
+    ],
+    [
+      "Lactate",
+      39,
+      1440,
+      425,
+      146.0
+    ],
+    [
+      "Hour-1 sepsis bundle",
+      34,
+      1735,
+      427,
+      365.0
+    ],
+    [
+      "Lactate oxidase \u2192 current",
+      30,
+      1440,
+      487,
+      339.0
+    ],
+    [
+      "IL-6",
+      39,
+      1440,
+      585,
+      89.0
+    ],
+    [
+      "Peaks within 2 h",
+      34,
+      1735,
+      587,
+      294.0
+    ],
+    [
+      "Antibody sensor \u00b7 under investigation",
+      30,
+      1440,
+      647,
+      495.0
+    ],
+    [
+      "Presepsin",
+      39,
+      1440,
+      745,
+      181.0
+    ],
+    [
+      "Rises within 2\u20133 h",
+      34,
+      1735,
+      747,
+      331.0
+    ],
+    [
+      "Affimer sensor \u00b7 under investigation",
+      30,
+      1440,
+      807,
+      469.0
+    ],
+    [
+      "PCT",
+      39,
+      1440,
+      905,
+      80.0
+    ],
+    [
+      "Rises within 2\u20134 h",
+      34,
+      1735,
+      907,
+      331.0
+    ],
+    [
+      "Antibody sensor \u00b7 under investigation",
+      30,
+      1440,
+      967,
+      495.0
+    ],
+    [
+      "CRP excluded: rises over 1\u20132 days",
+      32,
+      1400,
+      1080,
+      564.0
+    ],
+    [
+      "Early markers. No blood draw.",
+      62,
+      799.0,
+      1190,
+      962.0
+    ],
+    [
+      "Literature timing as stated in repo \u00b7 Skin-fluid performance unvalidated; interstitial fluid can lag blood.",
+      28,
+      100,
+      1340,
+      1255.015625
+    ],
+    [
+      "Design target \u00b7 Concept prototype, not a medical device.",
+      28,
+      100,
+      1384,
+      694.0
+    ],
+    [
+      "Illustrative scale \u00b7 Needles drawn far larger than real.",
+      28,
+      1814.0,
+      1384,
+      646.0
+    ]
+  ],
+  "04-one-reading": [
+    [
+      "From needle to dashboard",
+      76,
+      778.5,
+      72,
+      1003.0
+    ],
+    [
+      "A proposed signal chain, repeated automatically",
+      34,
+      921.5,
+      192,
+      717.0
+    ],
+    [
+      "V / I",
+      38,
+      1009.5,
+      646,
+      91.0
+    ],
+    [
+      "BLE",
+      38,
+      1841.0,
+      646,
+      78.0
+    ],
+    [
+      "Sensing array",
+      32,
+      124.0,
+      805,
+      222.0
+    ],
+    [
+      "8-channel selector",
+      32,
+      489.5,
+      805,
+      301.0
+    ],
+    [
+      "Potentiostat",
+      32,
+      955.5,
+      805,
+      199.0
+    ],
+    [
+      "Transimpedance amp",
+      32,
+      1275.5,
+      805,
+      349.0
+    ],
+    [
+      "Controller +",
+      32,
+      1784.0,
+      805,
+      192.0
+    ],
+    [
+      "Bluetooth LE",
+      32,
+      1775.5,
+      857,
+      209.0
+    ],
+    [
+      "Clinician",
+      32,
+      2242.5,
+      805,
+      135.0
+    ],
+    [
+      "dashboard",
+      32,
+      2226.5,
+      857,
+      167.0
+    ],
+    [
+      "TI TMUX1108",
+      30,
+      551.0,
+      933,
+      178.0
+    ],
+    [
+      "A2 A1 A0",
+      30,
+      579.5,
+      977,
+      121.0
+    ],
+    [
+      "TI LMP91000",
+      30,
+      970.0,
+      933,
+      170.0
+    ],
+    [
+      "or equivalent",
+      30,
+      968.5078125,
+      977,
+      172.984375
+    ],
+    [
+      "+ filtering",
+      30,
+      1385.0,
+      933,
+      130.0
+    ],
+    [
+      "Seeed XIAO",
+      30,
+      1801.0,
+      933,
+      158.0
+    ],
+    [
+      "nRF52840",
+      30,
+      1815.0,
+      977,
+      130.0
+    ],
+    [
+      "Every 5 min",
+      38,
+      115.0,
+      489,
+      240.0
+    ],
+    [
+      "Re-score",
+      36,
+      2231.0,
+      445,
+      158.0
+    ],
+    [
+      "every 15 min",
+      36,
+      2186.5,
+      501,
+      247.0
+    ],
+    [
+      "Reference + counter connect directly to potentiostat",
+      32,
+      906.5078125,
+      1083,
+      746.984375
+    ],
+    [
+      "One sequence. Repeated automatically.",
+      62,
+      677.5,
+      1190,
+      1205.0
+    ],
+    [
+      "Design target \u00b7 Proposed components and intervals; no demonstrated sensing or transmission performance.",
+      28,
+      100,
+      1340,
+      1329.03125
+    ],
+    [
+      "Design target \u00b7 Concept prototype, not a medical device.",
+      28,
+      100,
+      1384,
+      694.0
+    ],
+    [
+      "Illustrative scale \u00b7 Needles drawn far larger than real.",
+      28,
+      1814.0,
+      1384,
+      646.0
+    ]
+  ],
+  "05-catch-it-early": [
+    [
+      "A clear rule. An alarm that climbs.",
+      76,
+      613.0,
+      72,
+      1334.0
+    ],
+    [
+      "Supports timely reassessment and escalation \u00b7 Does not diagnose sepsis",
+      34,
+      745.4921875,
+      192,
+      1069.015625
+    ],
+    [
+      "quick score \u00b7 qSOFA (Sepsis-3)",
+      41,
+      115,
+      300,
+      626.0
+    ],
+    [
+      "1 point each",
+      31,
+      115,
+      370,
+      199.0
+    ],
+    [
+      "Breathing \u2265 22/min",
+      37,
+      160,
+      433,
+      384.0
+    ],
+    [
+      "Systolic BP \u2264 100 mmHg",
+      37,
+      160,
+      504,
+      483.0
+    ],
+    [
+      "New confusion",
+      37,
+      160,
+      575,
+      272.0
+    ],
+    [
+      "Alert if any rule is met",
+      41,
+      1075,
+      300,
+      476.0
+    ],
+    [
+      "quick score \u2265 2",
+      37,
+      1075,
+      381,
+      283.0
+    ],
+    [
+      "Lactate \u2265 2 mmol/L + quick score \u2265 1",
+      37,
+      1075,
+      481,
+      716.0
+    ],
+    [
+      "Lactate \u2265 4 mmol/L",
+      37,
+      1075,
+      581,
+      382.0
+    ],
+    [
+      "OR",
+      28,
+      1075,
+      439,
+      38.0
+    ],
+    [
+      "OR",
+      28,
+      1075,
+      539,
+      38.0
+    ],
+    [
+      "Demo alert thresholds",
+      30,
+      1075,
+      650,
+      294.015625
+    ],
+    [
+      "Fatima \u00b7 fictional pitch case",
+      36,
+      115,
+      741,
+      497.0
+    ],
+    [
+      "quick score 1 of 3",
+      30,
+      115,
+      800,
+      273.0
+    ],
+    [
+      "Alert line \u00b7 2 mmol/L",
+      29,
+      155,
+      886.0,
+      320.0
+    ],
+    [
+      "1.6",
+      30,
+      135,
+      1056.0,
+      52.0
+    ],
+    [
+      "2.3 mmol/L",
+      30,
+      772.0,
+      810.0,
+      188.0
+    ],
+    [
+      "0 min",
+      28,
+      155,
+      1105,
+      87.0
+    ],
+    [
+      "25 min",
+      28,
+      853.0,
+      1105,
+      107.0
+    ],
+    [
+      "Alert at the next re-score",
+      31,
+      115,
+      1160,
+      411.0
+    ],
+    [
+      "Illustrative trend, not patient data",
+      28,
+      115,
+      1212,
+      410.0
+    ],
+    [
+      "Proposed: page next if no acknowledgement",
+      31,
+      1170,
+      742,
+      696.0
+    ],
+    [
+      "5 min",
+      29,
+      1372.5,
+      964,
+      90.0
+    ],
+    [
+      "5 min",
+      29,
+      1735.0,
+      916,
+      90.0
+    ],
+    [
+      "5 min",
+      29,
+      2095.0,
+      868,
+      90.0
+    ],
+    [
+      "Ward nurse",
+      30,
+      1146.5,
+      994,
+      177.0
+    ],
+    [
+      "ER doctor",
+      30,
+      1524.0,
+      946,
+      152.0
+    ],
+    [
+      "Responsible",
+      30,
+      1874.5,
+      898,
+      171.0
+    ],
+    [
+      "physician",
+      30,
+      1890.0,
+      940,
+      140.0
+    ],
+    [
+      "ICU team",
+      30,
+      2248.5,
+      850,
+      143.0
+    ],
+    [
+      "Pitch scenario: antibiotics within the first hour",
+      30,
+      1500.0,
+      1140,
+      600.0
+    ],
+    [
+      "Caught before her blood pressure fell.",
+      37,
+      1451.0,
+      1202,
+      698.0
+    ],
+    [
+      "Literature: qSOFA \u00b7 Design targets: alert rules / escalation \u00b7 Fictional case; engine timing differs.",
+      28,
+      100,
+      1340,
+      1168.984375
+    ],
+    [
+      "Design target \u00b7 Concept prototype, not a medical device.",
+      28,
+      100,
+      1384,
+      694.0
+    ],
+    [
+      "Full SOFA from blood tests follows.",
+      28,
+      2028.03125,
+      1384,
+      431.96875
+    ]
+  ]
+}

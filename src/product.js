@@ -38,7 +38,7 @@ scene.background = (() => {
   g.fillStyle = r; g.fillRect(0, 0, 1024, 640);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
-const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 400);
 
 scene.add(new THREE.HemisphereLight(0xfff4ee, 0xe8cbbf, 0.45));
 const fill = new THREE.DirectionalLight(0xffeee6, 0.45);
@@ -845,6 +845,26 @@ const TOUR = [
 ];
 const tourEl = $('tour');
 const TR = { on: false, playing: false, i: 0, t: 0, from: 0 };
+const dheadEl = document.querySelector('.dhead'), dSideEl = $('dSide');
+const LBL_H = 50;
+let labelsTop = 0;
+/* on phones the model sits in the band between the text above and the panel or tour card below */
+function narrowBand() {
+  const hr = host.getBoundingClientRect(), y = (v) => v - hr.top;
+  let top, bottom = H;
+  const tourTop = tourEl.hidden ? H : y(tourEl.getBoundingClientRect().top);
+  if (S.mode === 'scroll') {
+    const e = smooth(0.16, 0.62, S.p);
+    const copyOn = heroCopy.offsetParent !== null && heroCopy.style.visibility !== 'hidden';
+    const cb = copyOn ? Math.min(y(heroCopy.getBoundingClientRect().bottom), H - 120) : 64;
+    labelsTop = Math.min(tourTop, H - 16) - 4 * LBL_H;
+    top = lerp(cb, 64, e); bottom = lerp(Math.min(H, tourTop), labelsTop, e);
+  } else {
+    top = y(dheadEl.getBoundingClientRect().bottom);
+    bottom = Math.min(tourTop, dSideEl.offsetParent !== null ? y(dSideEl.getBoundingClientRect().top) : H);
+  }
+  return { top, bottom: Math.max(bottom, top + 120) };
+}
 const segs = $('tourSegs');
 segs.innerHTML = TOUR.map(() => '<i><b></b></i>').join('');
 function scrollFor(p) { return scrolly.offsetTop + (scrolly.offsetHeight - innerHeight) * p; }
@@ -969,7 +989,7 @@ function targets() {
     for (const p of Object.values(parts)) p.ty = lerp(p.yA, p.yE, e);
     const d = lerp(fit(n ? 44 : 35), fit(n ? 56 : 43), e);
     const el = lerp(0.6, 0.36, e);
-    T.tgt.set(0, lerp(0.9, 0.4, e) + (n ? lerp(4.6, 6.4, e) : 0), 0);
+    T.tgt.set(0, lerp(0.9, 0.4, e), 0);
     T.cam.set(0, T.tgt.y + Math.sin(el) * d, Math.cos(el) * d);
     T.shift = n ? 0 : lerp(0.2, 0, e);
     T.vshift = 0;
@@ -981,7 +1001,7 @@ function targets() {
     // the model owns the left column below the heading: nudge it down and back a little on short windows
     const room = n ? 1 : clamp(1 + (900 - H) / 900, 1, 1.3);
     T.vshift = n ? 0 : TR.on ? 0.04 : 0.08;
-    const lift = n ? -1.2 : 0;
+    const lift = 0;
     if (S.mode === 'array') {
       parts.array.tf = 1; parts.array.ty = 0; T.flip = 1; T.arrScale = 1.55; yaw = -0.4; pitch = 0.08;
       const d = fit(n ? 33 : 30); T.tgt.set(0, lift * 0.8 + 1.1, 0); T.cam.set(0, T.tgt.y + d * 0.62, d * 0.78);
@@ -1004,7 +1024,12 @@ function targets() {
       else { const d = fit(n ? 54 : 44); T.tgt.set(0, -1.1 + lift, -0.3); T.cam.set(0, T.tgt.y + d * 0.25, T.tgt.z + d * 0.97); }
     }
   }
-  if (S.mode !== 'scroll' && !n) {
+  if (n) {
+    const b = narrowBand();
+    T.vshift = clamp(((b.top + b.bottom) / 2 - H / 2) / H, -0.3, 0.45);
+    const room = clamp(380 / (b.bottom - b.top), 1, 2.6);
+    T.cam.sub(T.tgt).multiplyScalar(room).add(T.tgt);
+  } else if (S.mode !== 'scroll') {
     // fill the left column; back off a little on short windows and while the tour bar is showing
     const near = TR.on ? 0.88 : 0.8;
     const room = clamp(near + (900 - H) / 900 * 0.4, near, near * 1.3);
@@ -1030,7 +1055,7 @@ function updateOverlays() {
       const el = labelEls[id];
       el.classList.toggle('hot', hoverPart === id);
       if (n) {
-        el.style.transform = `translate(${clamp(a.x - 20, 8, W - 190)}px, ${a.y - 14}px)`;
+        el.style.transform = `translate(18px, ${labelsTop + order.indexOf(id) * LBL_H}px)`;
       } else {
         const y = Math.max(a.y - 26, prevY + 92); prevY = y;
         el.style.transform = `translate(${colX}px, ${y}px)`;
@@ -1049,7 +1074,7 @@ function updateOverlays() {
   for (const s of spots) {
     const a = toScreen(s.getPos());
     if (s.tag) {
-      if (tagX === null) tagX = a.x + 64;
+      if (tagX === null) tagX = n ? Math.min(a.x + 40, W - 190) : a.x + 64;
       const y = Math.max(a.y - 15, prevTagY + 34); prevTagY = y;
       s.el.style.transform = `translate(${tagX}px, ${y}px)`;
       tagPath += `M${a.x},${a.y} H${a.x + 18} L${tagX - 8},${y + 15} M${a.x + 3},${a.y} a3,3 0 1,0 -6,0 a3,3 0 1,0 6,0 `;

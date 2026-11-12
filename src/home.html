@@ -219,13 +219,16 @@ html.touring .strip, html.touring .drag { display: none; }
 .tour .tbtns .x { font-size: 14px; }
 .tour #tourEnd { align-self: flex-start; }
 @media (max-width: 899px) {
-  .tour { bottom: 10px; padding: 10px 12px; }
-  .tour .tcap b { font-size: 17px; } .tour .tcap span { font-size: 13px; }
-  html.touring #dSide { bottom: 118px; max-height: 32vh; }
+  .tour { bottom: 10px; padding: 10px 12px 12px; gap: 8px; }
+  .tour .tbody { flex-direction: column; align-items: stretch; gap: 8px; }
+  .tour .tcap b { font-size: 17px; } .tour .tcap span { display: block; font-size: 13.5px; line-height: 1.4; }
+  .tour .tbtns { justify-content: flex-end; } .tour .tbtns button { height: 36px; min-width: 36px; font-size: 16px; } .tour .tbtns .pp { min-width: 68px; font-size: 13.5px; }
+  .tour #tourEnd { align-self: stretch; text-align: center; }
+  html.touring #dSide, html.touring .copy, html.touring .dhead p, html.touring .back { display: none; }
 }
 
 /* short windows: keep heading, chips, tour bar and model apart */
-html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); width: min(680px, calc(100% - min(460px, 32vw) - var(--pad) * 3)); }
+@media (min-width: 900px) { html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); width: min(680px, calc(100% - min(460px, 32vw) - var(--pad) * 3)); } }
 @media (min-width: 900px) and (max-height: 760px) {
   .dhead { top: 72px; max-width: min(460px, 34vw); }
   .dhead h2 { font-size: 30px; } .dhead h2 br { display: none; }
@@ -248,14 +251,15 @@ html.in-detail .tour { left: calc((100% - min(460px, 32vw) - var(--pad)) / 2); w
   .nav .btn { padding: 9px 16px; font-size: 14px; }
   .copy { width: auto; right: var(--pad); top: 72px; bottom: auto; justify-content: flex-start; }
   .display { font-size: clamp(30px, 9vw, 44px); }
-  .copy p.lead { margin: 10px 0 14px; font-size: 15px; }
+  .copy p.lead { margin: 8px 0 12px; font-size: 14.5px; max-width: none; }
+  .copy .note { display: none; }
   .ctas { gap: 8px; }
   .copy .btn { padding: 9px 16px; font-size: 14px; }
   .copy .note { margin-top: 12px; font-size: 12.5px; }
   .strip { display: none; }
   .drag { display: none; }
-  .plabel { padding: 4px 10px; background: color-mix(in srgb, var(--paper) 88%, transparent); border: 1px solid var(--line); max-width: 220px; }
-  .plabel .n { font-size: 14px; } .plabel b { font-size: 16px; } .plabel small, .plabel em { display: none; } .plabel .kind { font-size: 9px; padding: 3px 6px; margin-left: 5px; }
+  .plabel { width: calc(100% - 36px); max-width: none; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: color-mix(in srgb, var(--paper) 90%, transparent); border: 1px solid var(--line); }
+  .plabel .n { font-size: 15px; } .plabel b { font-size: 17px; } .plabel small, .plabel em { display: none; } .plabel .kind { font-size: 9px; padding: 3px 6px; margin-left: 6px; }
 
   .foot-note { display: none; }
   .dhead { top: 74px; right: var(--pad); max-width: none; }

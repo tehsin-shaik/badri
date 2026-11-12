@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<title>A clear rule, an alarm that climbs</title>
+<rect width="2560" height="1440" fill="#F7F2EE"/>
+<text x="613.00" y="138.00" fill="#2B2525" font-family="Segoe Print" font-size="76" font-weight="700">A clear rule. An alarm that climbs.</text>
+<text x="745.49" y="218.00" fill="#6E6565" font-family="Segoe UI" font-size="34" font-weight="400">Supports timely reassessment and escalation · Does not diagnose sepsis</text>
+<text x="115.00" y="333.00" fill="#2B2525" font-family="Segoe Print" font-size="41" font-weight="700">quick score · qSOFA (Sepsis-3)</text>
+<text x="115.00" y="395.00" fill="#6E6565" font-family="Segoe Print" font-size="31" font-weight="400">1 point each</text>
+<ellipse cx="126.0" cy="451.0" rx="6.0" ry="6.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<text x="160.00" y="463.00" fill="#2B2525" font-family="Segoe Print" font-size="37" font-weight="400">Breathing ≥ 22/min</text>
+<ellipse cx="126.0" cy="522.0" rx="6.0" ry="6.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<text x="160.00" y="535.00" fill="#2B2525" font-family="Segoe Print" font-size="37" font-weight="400">Systolic BP ≤ 100 mmHg</text>
+<ellipse cx="126.0" cy="593.0" rx="6.0" ry="6.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<text x="160.00" y="607.00" fill="#2B2525" font-family="Segoe Print" font-size="37" font-weight="400">New confusion</text>
+<text x="1075.00" y="335.00" fill="#C0182B" font-family="Segoe Print" font-size="41" font-weight="700">Alert if any rule is met</text>
+<text x="1075.00" y="411.00" fill="#2B2525" font-family="Segoe Print" font-size="37" font-weight="700">quick score ≥ 2</text>
+<text x="1075.00" y="512.00" fill="#2B2525" font-family="Segoe Print" font-size="37" font-weight="700">Lactate ≥ 2 mmol/L + quick score ≥ 1</text>
+<text x="1075.00" y="612.00" fill="#2B2525" font-family="Segoe Print" font-size="37" font-weight="700">Lactate ≥ 4 mmol/L</text>
+<text x="1075.00" y="459.00" fill="#C0182B" font-family="Segoe UI" font-size="28" font-weight="400">OR</text>
+<text x="1075.00" y="559.00" fill="#C0182B" font-family="Segoe UI" font-size="28" font-weight="400">OR</text>
+<text x="1075.00" y="673.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">Demo alert thresholds</text>
+<text x="115.00" y="772.00" fill="#2B2525" font-family="Segoe Print" font-size="36" font-weight="700">Fatima · fictional pitch case</text>
+<text x="115.00" y="826.00" fill="#6E6565" font-family="Segoe Print" font-size="30" font-weight="400">quick score 1 of 3</text>
+<polyline points="155.00,1082.00 960.00,1082.00" fill="none" stroke="#6E6565" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="155.00,934.00 167.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="179.00,934.00 191.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="203.00,934.00 215.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="227.00,934.00 239.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="251.00,934.00 263.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="275.00,934.00 287.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="299.00,934.00 311.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="323.00,934.00 335.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="347.00,934.00 359.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="371.00,934.00 383.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="395.00,934.00 407.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="419.00,934.00 431.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="443.00,934.00 455.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="467.00,934.00 479.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="491.00,934.00 503.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="515.00,934.00 527.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="539.00,934.00 551.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="563.00,934.00 575.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="587.00,934.00 599.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="611.00,934.00 623.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="635.00,934.00 647.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="659.00,934.00 671.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="683.00,934.00 695.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="707.00,934.00 719.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="731.00,934.00 743.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="755.00,934.00 767.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="779.00,934.00 791.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="803.00,934.00 815.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="827.00,934.00 839.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="851.00,934.00 863.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="875.00,934.00 887.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="899.00,934.00 911.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="923.00,934.00 935.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="947.00,934.00 959.00,934.00" fill="none" stroke="#C0182B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155.00" y="910.00" fill="#C0182B" font-family="Segoe Print" font-size="29" font-weight="400">Alert line · 2 mmol/L</text>
+<polyline points="155.00,1026.00 316.00,1003.00 477.00,991.50 638.00,968.50 799.00,911.00 960.00,865.00" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="155.0" cy="1026.0" rx="8.0" ry="8.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="316.0" cy="1003.0" rx="8.0" ry="8.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="477.0" cy="991.5" rx="8.0" ry="8.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="638.0" cy="968.5" rx="8.0" ry="8.0" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="799.0" cy="911.0" rx="8.0" ry="8.0" fill="#C0182B" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="960.0" cy="865.0" rx="8.0" ry="8.0" fill="#C0182B" stroke="#2B2525" stroke-width="1"/>
+<text x="135.00" y="1076.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="400">1.6</text>
+<text x="772.00" y="835.00" fill="#C0182B" font-family="Segoe Print" font-size="30" font-weight="400">2.3 mmol/L</text>
+<text x="155.00" y="1128.00" fill="#6E6565" font-family="Segoe Print" font-size="28" font-weight="400">0 min</text>
+<text x="853.00" y="1128.00" fill="#6E6565" font-family="Segoe Print" font-size="28" font-weight="400">25 min</text>
+<text x="115.00" y="1186.00" fill="#C0182B" font-family="Segoe Print" font-size="31" font-weight="400">Alert at the next re-score</text>
+<text x="115.00" y="1233.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Illustrative trend, not patient data</text>
+<text x="1170.00" y="769.00" fill="#C0182B" font-family="Segoe Print" font-size="31" font-weight="400">Proposed: page next if no acknowledgement</text>
+<polyline points="1137.00,1062.00 1137.00,1092.00 1333.00,1092.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1347.00,1026.00 1490.00,978.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1475.05,994.14 1490.00,978.00 1468.34,974.14" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1372.50" y="988.00" fill="#C0182B" font-family="Segoe Print" font-size="29" font-weight="400">5 min</text>
+<polyline points="1502.00,1014.00 1502.00,1044.00 1698.00,1044.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1712.00,978.00 1850.00,930.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1835.23,946.30 1850.00,930.00 1828.30,926.38" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1735.00" y="940.00" fill="#C0182B" font-family="Segoe Print" font-size="29" font-weight="400">5 min</text>
+<polyline points="1862.00,966.00 1862.00,996.00 2058.00,996.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2072.00,930.00 2210.00,882.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2195.23,898.30 2210.00,882.00 2188.30,878.38" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2095.00" y="892.00" fill="#C0182B" font-family="Segoe Print" font-size="29" font-weight="400">5 min</text>
+<polyline points="2222.00,918.00 2222.00,948.00 2418.00,948.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1146.50" y="1018.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="700">Ward nurse</text>
+<text x="1524.00" y="970.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="700">ER doctor</text>
+<text x="1874.50" y="924.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="700">Responsible</text>
+<text x="1890.00" y="964.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="700">physician</text>
+<text x="2248.50" y="872.00" fill="#2B2525" font-family="Segoe Print" font-size="30" font-weight="700">ICU team</text>
+<polyline points="1145.00,886.00 1146.20,867.60 1153.00,854.00 1166.60,850.00 1179.00,856.00 1184.60,874.00 1183.00,898.00 1175.80,910.40 1157.00,911.20 1147.80,904.00 1145.00,886.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1145.00,886.00 1146.20,867.60 1153.00,854.00 1166.60,850.00 1179.00,856.00 1184.60,874.00 1183.00,898.00 1175.80,910.40 1157.00,911.20 1147.80,904.00" fill="#2B2525" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1160.1999999999998" cy="869.4" rx="1.6" ry="1.8" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<ellipse cx="1172.6" cy="869.4" rx="1.6" ry="1.8" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<polyline points="1157.00,910.00 1154.20,928.00 1147.80,929.20" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1175.00,910.00 1180.60,927.60 1188.20,928.40" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1183.00,877.00 1215.00,855.00 1230.00,836.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1236.5" cy="826.5" rx="18.5" ry="14.5" fill="#F7F2EE" stroke="#C0182B" stroke-width="3"/>
+<text x="1500.00" y="1163.00" fill="#8A0A22" font-family="Segoe UI" font-size="30" font-weight="400">Pitch scenario: antibiotics within the first hour</text>
+<text x="1451.00" y="1234.00" fill="#8A0A22" font-family="Segoe Print" font-size="37" font-weight="700">Caught before her blood pressure fell.</text>
+<polyline points="100.00,1315.00 2460.00,1317.00" fill="none" stroke="#D8CECA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100.00" y="1361.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Literature: qSOFA · Design targets: alert rules / escalation · Fictional case; engine timing differs.</text>
+<text x="100.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Design target · Concept prototype, not a medical device.</text>
+<text x="2028.03" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Full SOFA from blood tests follows.</text>
+</svg>

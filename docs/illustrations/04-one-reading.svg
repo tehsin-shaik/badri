@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<title>From needle to dashboard</title>
+<rect width="2560" height="1440" fill="#F7F2EE"/>
+<text x="778.50" y="138.00" fill="#2B2525" font-family="Segoe Print" font-size="76" font-weight="700">From needle to dashboard</text>
+<text x="921.50" y="218.00" fill="#6E6565" font-family="Segoe UI" font-size="34" font-weight="400">A proposed signal chain, repeated automatically</text>
+<rect x="122" y="663" width="226" height="70" rx="35" fill="#EDE3D7" stroke="#2B2525" stroke-width="4"/>
+<polyline points="142.00,716.00 326.00,717.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="171.72" y="683" width="126.56000000000002" height="30" rx="15" fill="#F7F2EE" stroke="#2B2525" stroke-width="3"/>
+<rect x="152" y="689" width="166" height="25" rx="35" fill="#F0DAB3" stroke="#2B2525" stroke-width="4"/>
+<polyline points="172.00,697.00 296.00,698.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="173.58,709.00 186.86,709.00 180.22,762.00 173.58,709.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="173.58,709.00 186.86,709.00 180.22,762.00" fill="#C0182B" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="210.10,709.00 223.38,709.00 216.74,762.00 210.10,709.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="210.10,709.00 223.38,709.00 216.74,762.00" fill="#2F6BD8" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="246.62,709.00 259.90,709.00 253.26,762.00 246.62,709.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="246.62,709.00 259.90,709.00 253.26,762.00" fill="#8A4CD6" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="283.14,709.00 296.42,709.00 289.78,762.00 283.14,709.00" fill="none" stroke="#2B2525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="283.14,709.00 296.42,709.00 289.78,762.00" fill="#B67A14" stroke="#2B2525" stroke-width="2" stroke-linejoin="round"/>
+<rect x="140" y="637" width="190" height="62" rx="35" fill="#8A0A22" stroke="#2B2525" stroke-width="4"/>
+<polyline points="160.00,682.00 308.00,683.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="167.14285714285714" y="653.9090909090909" width="29.404761904761905" height="21.418181818181818" rx="3" fill="#CBB8AC" stroke="#2B2525" stroke-width="3"/>
+<rect x="221.42857142857144" y="649.9636363636364" width="29.404761904761905" height="21.418181818181818" rx="3" fill="#CBB8AC" stroke="#2B2525" stroke-width="3"/>
+<rect x="275.7142857142857" y="659.5454545454545" width="29.404761904761905" height="21.418181818181818" rx="3" fill="#CBB8AC" stroke="#2B2525" stroke-width="3"/>
+<polyline points="196.55,665.18 220.52,665.18" fill="none" stroke="#DAB881" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="250.83,665.18 274.81,670.82" fill="none" stroke="#DAB881" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="595" width="190" height="66" rx="35" fill="#FFFDFC" stroke="#2B2525" stroke-width="4"/>
+<polyline points="160.00,644.00 308.00,645.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="227.40,626.02 250.20,626.02" fill="none" stroke="#C0182B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542" y="604" width="196" height="130" rx="12" fill="#EFE5DE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="575.00,588.00 575.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="575.00,734.00 575.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="618.00,588.00 618.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="618.00,734.00 618.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="662.00,588.00 662.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="662.00,734.00 662.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="705.00,588.00 705.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="705.00,734.00 705.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="957" y="604" width="196" height="130" rx="12" fill="#EFE5DE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="990.00,588.00 990.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="990.00,734.00 990.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1033.00,588.00 1033.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1033.00,734.00 1033.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1077.00,588.00 1077.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1077.00,734.00 1077.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1120.00,588.00 1120.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1120.00,734.00 1120.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1352" y="604" width="196" height="130" rx="12" fill="#EFE5DE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="1385.00,588.00 1385.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1385.00,734.00 1385.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1428.00,588.00 1428.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1428.00,734.00 1428.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1472.00,588.00 1472.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1472.00,734.00 1472.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1515.00,588.00 1515.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1515.00,734.00 1515.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1782" y="604" width="196" height="130" rx="12" fill="#EFE5DE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="1815.00,588.00 1815.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1815.00,734.00 1815.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1858.00,588.00 1858.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1858.00,734.00 1858.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1902.00,588.00 1902.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1902.00,734.00 1902.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1945.00,588.00 1945.00,605.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1945.00,734.00 1945.00,751.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="585.00,697.00 680.00,633.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="579.5" cy="639.5" rx="4.5" ry="4.5" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="579.5" cy="664.5" rx="4.5" ry="4.5" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<ellipse cx="579.5" cy="689.5" rx="4.5" ry="4.5" fill="#2B2525" stroke="#2B2525" stroke-width="1"/>
+<polyline points="590.00,462.00 592.10,429.80 604.00,406.00 627.80,399.00 649.50,409.50 659.30,441.00 656.50,483.00 643.90,504.70 611.00,506.10 594.90,493.50 590.00,462.00" fill="none" stroke="#2B2525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="590.00,462.00 592.10,429.80 604.00,406.00 627.80,399.00 649.50,409.50 659.30,441.00 656.50,483.00 643.90,504.70 611.00,506.10 594.90,493.50" fill="#2B2525" stroke="#2B2525" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="616.5999999999999" cy="432.95" rx="2.8" ry="3.15" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<ellipse cx="638.3" cy="432.95" rx="2.8" ry="3.15" fill="#F7F2EE" stroke="#F7F2EE" stroke-width="1"/>
+<polyline points="611.00,504.00 606.10,535.50 594.90,537.60" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="642.50,504.00 652.30,534.80 665.60,536.20" fill="none" stroke="#2B2525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="596.00,470.00 562.00,510.00 610.00,610.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1009.50" y="675.00" fill="#2B2525" font-family="Segoe Print" font-size="38" font-weight="400">V / I</text>
+<polyline points="1380.00,682.00 1413.00,680.00 1432.00,635.00 1460.00,705.00 1485.00,661.00 1525.00,661.00" fill="none" stroke="#C0182B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1841.00" y="674.00" fill="#2B2525" font-family="Segoe Print" font-size="38" font-weight="400">BLE</text>
+<rect x="2210" y="596" width="200" height="145" rx="15" fill="#F7F2EE" stroke="#2B2525" stroke-width="4"/>
+<polyline points="2310.00,741.00 2310.00,781.00 2256.00,781.00 2364.00,781.00" fill="none" stroke="#2B2525" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2235.00,697.50 2266.00,685.90 2300.00,693.15 2340.00,651.10 2385.00,636.60" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="360.00,670.00 512.00,670.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="492.69,680.55 512.00,670.00 492.69,659.45" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="765.00,670.00 927.00,670.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="907.69,680.55 927.00,670.00 907.69,659.45" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1180.00,670.00 1322.00,670.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1302.69,680.55 1322.00,670.00 1302.69,659.45" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1575.00,670.00 1752.00,670.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1732.69,680.55 1752.00,670.00 1732.69,659.45" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2005.00,670.00 2182.00,670.00" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="2162.69,680.55 2182.00,670.00 2162.69,659.45" fill="none" stroke="#C0182B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124.00" y="830.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">Sensing array</text>
+<text x="489.50" y="831.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">8-channel selector</text>
+<text x="955.50" y="830.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">Potentiostat</text>
+<text x="1275.50" y="831.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">Transimpedance amp</text>
+<text x="1784.00" y="831.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">Controller +</text>
+<text x="1775.50" y="883.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">Bluetooth LE</text>
+<text x="2242.50" y="831.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">Clinician</text>
+<text x="2226.50" y="885.00" fill="#2B2525" font-family="Segoe Print" font-size="32" font-weight="700">dashboard</text>
+<text x="551.00" y="954.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">TI TMUX1108</text>
+<text x="579.50" y="998.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">A2 A1 A0</text>
+<text x="970.00" y="954.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">TI LMP91000</text>
+<text x="968.51" y="1000.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">or equivalent</text>
+<text x="1385.00" y="956.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">+ filtering</text>
+<text x="1801.00" y="956.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">Seeed XIAO</text>
+<text x="1815.00" y="998.00" fill="#6E6565" font-family="Segoe UI" font-size="30" font-weight="400">nRF52840</text>
+<text x="115.00" y="519.00" fill="#C0182B" font-family="Segoe Print" font-size="38" font-weight="700">Every 5 min</text>
+<text x="2231.00" y="471.00" fill="#C0182B" font-family="Segoe Print" font-size="36" font-weight="700">Re-score</text>
+<text x="2186.50" y="529.00" fill="#C0182B" font-family="Segoe Print" font-size="36" font-weight="700">every 15 min</text>
+<text x="906.51" y="1107.00" fill="#6E6565" font-family="Segoe UI" font-size="32" font-weight="400">Reference + counter connect directly to potentiostat</text>
+<text x="677.50" y="1241.00" fill="#8A0A22" font-family="Segoe Print" font-size="62" font-weight="700">One sequence. Repeated automatically.</text>
+<polyline points="100.00,1315.00 2460.00,1317.00" fill="none" stroke="#D8CECA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100.00" y="1361.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Design target · Proposed components and intervals; no demonstrated sensing or transmission performance.</text>
+<text x="100.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Design target · Concept prototype, not a medical device.</text>
+<text x="1814.00" y="1405.00" fill="#6E6565" font-family="Segoe UI" font-size="28" font-weight="400">Illustrative scale · Needles drawn far larger than real.</text>
+</svg>
