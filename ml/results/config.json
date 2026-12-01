@@ -1,0 +1,62 @@
+{
+  "patch": {
+    "lead_max_h": 12.0,
+    "weak_responder_frac": 0.2,
+    "weak_scale": 0.15,
+    "sterile_frac": 0.3,
+    "episode_h": [
+      24.0,
+      96.0
+    ],
+    "isf_ratio": 0.52,
+    "isf_ratio_sigma": 0.2,
+    "noise_cv": 0.15,
+    "drift_sd_per_h": 0.01,
+    "dropout": 0.05,
+    "markers": [
+      "IL6",
+      "PCT",
+      "PSEP"
+    ],
+    "seed": 0,
+    "extra": {}
+  },
+  "markers": {
+    "IL6": {
+      "unit": "pg/mL",
+      "base": 8.0,
+      "amp": 110.0,
+      "amp_sigma": 1.2,
+      "half_life_h": 4.0,
+      "delay_h": 0.0,
+      "sterile_frac": 0.8
+    },
+    "PCT": {
+      "unit": "ng/mL",
+      "base": 0.08,
+      "amp": 1.3,
+      "amp_sigma": 1.5,
+      "half_life_h": 24.0,
+      "delay_h": 3.0,
+      "sterile_frac": 0.1
+    },
+    "PSEP": {
+      "unit": "pg/mL",
+      "base": 300.0,
+      "amp": 650.0,
+      "amp_sigma": 1.0,
+      "half_life_h": 5.0,
+      "delay_h": 1.0,
+      "sterile_frac": 0.25
+    }
+  },
+  "energy": {
+    "read_uJ_per_marker": 50.0,
+    "tx_uJ_per_packet": 100.0,
+    "infer_pJ_per_mac": 10.0
+  },
+  "rule_alert_hour_rate": {
+    "A": 0.08636383712291718,
+    "B": 0.057837650179862976
+  }
+}
